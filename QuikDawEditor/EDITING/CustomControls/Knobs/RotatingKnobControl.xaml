@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="QuikDawEditor.RotatingKnobControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"  x:Name="thisRK"
+             d:DesignHeight="100" d:DesignWidth="100" SizeChanged="aKnob_SizeChanged" Loaded="aKnob_Loaded" >
+    <Grid>
+        
+        <!--<Grid Visibility="{Binding Path=ShowGridVisibility}">
+            
+            <ItemsControl  ItemsSource="{Binding Path=GridLines}">
+              
+                <ItemsControl.OpacityMask>
+                    <VisualBrush>
+                        <VisualBrush.Visual>
+                            <Path Stroke="Black" StrokeThickness="0" Fill="#CCCCFF">
+                                <Path.Data>
+                                    <CombinedGeometry GeometryCombineMode="Exclude">
+                                        <CombinedGeometry.Geometry1>
+                                            <EllipseGeometry  RadiusX="{Binding CenterXYKnob}" RadiusY="{Binding CenterXYKnob}" Center="45,45" />
+                                        </CombinedGeometry.Geometry1>
+                                        <CombinedGeometry.Geometry2>
+                                            <EllipseGeometry RadiusX="37" RadiusY="37" Center="45, 45" />
+                                        </CombinedGeometry.Geometry2>
+                                    </CombinedGeometry>
+                                </Path.Data>
+                            </Path>
+                        </VisualBrush.Visual>
+                    </VisualBrush>
+                </ItemsControl.OpacityMask>
+                
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Grid/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Line />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        
+            <TextBlock Text="{Binding Path=Value}"/>
+        </Grid>-->
+
+        <Image x:Name="KnobImage" Stretch="Fill" DataContext="{Binding ElementName=thisRK}"
+               Width="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ActualWidth}"
+               Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=ActualHeight}"
+               Source="{Binding KnobImageSource, Mode=OneWay}"
+               Margin="3" >
+            <Image.RenderTransform>
+                <RotateTransform Angle="{Binding RotAngle}" CenterX="{Binding  CenterXYImg}" CenterY="{Binding CenterXYImg}" />
+            </Image.RenderTransform>
+        </Image>
+     
+
+    </Grid>
+</UserControl>

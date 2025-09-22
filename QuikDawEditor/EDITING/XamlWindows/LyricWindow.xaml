@@ -1,0 +1,55 @@
+﻿<Window x:Class="QuikDawEditor.LyricWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuikDawEditor"
+        mc:Ignorable="d" x:Name="LyricWin" WindowStyle="ToolWindow" WindowStartupLocation="Manual" ShowInTaskbar="False" Closing="LyricWin_Closing" Loaded="LyricWin_Loaded"
+        Title="LyricWindow"  FontSize="18" MinWidth="200" MinHeight="150" LocationChanged="LyricWin_LocationChanged" SizeChanged="LyricWin_SizeChanged"  StateChanged="LyricWin_StateChanged" >
+    
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="boolToVis"/>
+    </Window.Resources>
+
+    <Window.Visibility>
+            <Binding Path="IsLyricEditorVisible" Converter="{StaticResource boolToVis}"/>
+     </Window.Visibility>
+
+    <Window.Left>
+        <Binding Mode="TwoWay" Path="LyricWindowLeft"/>
+    </Window.Left>
+    
+    <Window.Top>
+        <Binding Mode="TwoWay" Path="LyricWindowTop"/>
+    </Window.Top>
+    
+    
+    <Window.Width>
+        <Binding Mode="TwoWay" Path="LyricWindowWidth"/>
+    </Window.Width>
+    
+    <Window.Height>
+        <Binding Mode="TwoWay" Path="LyricWindowHeight"/>
+    </Window.Height>
+    
+    <Grid>
+        <RichTextBox x:Name="myRTB" Padding="5" Visibility="{Binding IsLyricEditorVisible, Converter={StaticResource boolToVis}}"  ContextMenuOpening="myRTB_ContextMenuOpening" 
+                     SelectionChanged="myRTB_SelectionChanged" PreviewKeyDown="myRTB_PreviewKeyDown" >
+            <RichTextBox.ContextMenu >
+                <ContextMenu>
+                    <MenuItem x:Name="ShowLineMI" IsCheckable="True" Header="Show in lane" Click="ShowLineMenuItem_Click" />
+                    <MenuItem x:Name="FontColorMI" Header="Font color"/>
+                    <MenuItem x:Name="HighlightMI" Header="Highlight"/>
+                </ContextMenu>
+            </RichTextBox.ContextMenu>
+            <RichTextBox.Resources>
+                <Style TargetType="{x:Type Paragraph}">
+                    <Setter Property="Margin" Value="0"/>
+                    <Setter Property="FontSize" Value="12"/>
+                </Style>
+            </RichTextBox.Resources>
+        </RichTextBox>
+        <!--<Button Content="Update" Click="UpdateLyricLaneButton_Click" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <TextBlock x:Name="DebugTB" Background="Wheat" FontSize="11" TextWrapping="Wrap" HorizontalAlignment="Stretch" Height="190" VerticalAlignment="Bottom" />-->
+    </Grid>
+</Window>

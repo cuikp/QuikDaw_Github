@@ -1,0 +1,378 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:localVC="clr-namespace:QuikDawEditor.ValueConverters"  
+                   xmlns:local="clr-namespace:QuikDawEditor" 
+                   xmlns:localStatic="clr-namespace:QuikDawEditor.EDITING"    >
+
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="ValueConverterDefs.xaml"/>
+        <!--<ResourceDictionary Source="SliderStyles.xaml"/>-->
+        <!--<ResourceDictionary Source="MainStyles.xaml"/>-->
+    </ResourceDictionary.MergedDictionaries>
+
+    <localStatic:StaticProperties x:Key="staticProperties"/>
+
+    <BitmapImage x:Key="DefaultPlayButImage" UriSource="../images/PlayButImg.png" />
+    <BitmapImage x:Key="DefaultLoopButImage" UriSource="../images/LoopButOffImg.png" />
+    <BitmapImage x:Key="DefaultRecButImage" UriSource="../images/RecordButImg.png" />
+    <BitmapImage x:Key="DefaultMetronomeImage" UriSource="../images/MetronomeOff.png" />
+
+
+
+    <!--<Style x:Key="NoHoverButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="{TemplateBinding Background}"  ToolTip="{TemplateBinding ToolTip}">
+                        <Border BorderBrush="DarkGray" BorderThickness="2" CornerRadius="5" Width="{TemplateBinding Width}">
+                            <ContentPresenter />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>-->
+
+
+    <Style TargetType="Button">
+
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="false">
+                <Setter Property="Foreground" Value="#EE777777"/>
+            </Trigger>
+        </Style.Triggers>
+
+        <Setter Property="FontSize" Value="12"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}" >
+                    <ContentControl>
+                        <Grid >
+                            <Border Name="PressedBorder" Width="Auto"  CornerRadius="2.5" ToolTip="{TemplateBinding ToolTip}"  BorderBrush="{TemplateBinding BorderBrush}"   BorderThickness="0.5, 0.5, 1.5, 1.5"
+                                    Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                <DockPanel Margin="0">
+                                    <ContentPresenter  Margin="0" VerticalAlignment="Center" HorizontalAlignment="Center"  Content="{Binding Path=Content, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}"/>
+                                </DockPanel>
+                            </Border>
+
+                        </Grid>
+                    </ContentControl>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Button.IsPressed" Value="True" >
+                            <Setter TargetName="PressedBorder" Property="BorderThickness" Value="1, 1, 0.5, 0.5" />
+                            <Setter TargetName="PressedBorder" Property="BorderBrush" Value="{Binding Path=BorderBrush,RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="True">
+                            <Setter Property="Foreground" Value="Black" />
+                            <Setter Property="Background" Value="Gainsboro" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#FF333333" />
+                            <Setter Property="Background" Value="#BB888888" />
+                        </Trigger>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderBrush" Value="Black"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Background" Value="GhostWhite"/>
+                        </Trigger>
+
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <SolidColorBrush x:Key="SemiTransGrayBrush" Color="Gray" Opacity="0.4"></SolidColorBrush>
+    <SolidColorBrush x:Key="TanBrush" Color="Tan"/>
+    <SolidColorBrush x:Key="SolidBorderBrush" Color="#444" />
+    <SolidColorBrush x:Key="GreenBrush" Color="Green" />
+    <SolidColorBrush x:Key="DisabledBackgroundBrush" Color="#EEE" />
+    <SolidColorBrush x:Key="DisabledBorderBrush" Color="#AAA" />
+    <SolidColorBrush x:Key="DisabledForegroundBrush" Color="#888" />
+
+    <Style TargetType="{x:Type TabItem}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TabItem}">
+                    <Grid>
+                        <Border Name="Border" Margin="0,0,-4,0" Background="{StaticResource DisabledBackgroundBrush}" BorderBrush="{StaticResource  SolidBorderBrush}" BorderThickness="1,1,1,1"  CornerRadius="2,12,0,0" >
+                            <ContentPresenter x:Name="ContentSite" VerticalAlignment="Center" HorizontalAlignment="Center" ContentSource="Header" Margin="12,2,12,2"  RecognizesAccessKey="True"/>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Panel.ZIndex" Value="100" />
+                            <Setter TargetName="Border" Property="Background" Value="{StaticResource TanBrush}" />
+                            <Setter TargetName="Border" Property="BorderThickness" Value="1,1,1,0" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Border" Property="Background" Value="{StaticResource DisabledBackgroundBrush}" />
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource DisabledBorderBrush}" />
+                            <Setter Property="Foreground" Value="{StaticResource DisabledForegroundBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="GoldSliderThumbStyle" TargetType="Thumb">
+        <Setter Property="SnapsToDevicePixels" Value="true"/>
+        <Setter Property="OverridesDefaultStyle" Value="false"/>
+        <Setter Property="Height" Value="14"/>
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Image Source="../images/GoldSlider.png" Visibility="{Binding IsRecordingArmed, Converter={StaticResource ResourceKey=boolToReverseVisibilityConverter}}"></Image>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style TargetType="Slider" x:Key="GoldSliderStyle">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition Height="6*" Name="row" />
+                            <RowDefinition Height="auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="*" Name="column" />
+                            <ColumnDefinition Width="auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Name="PART_Border"   BorderBrush="Black" BorderThickness="0.5" Margin="2"  Padding="1" Grid.Row="1" Grid.Column="1"    Width="{TemplateBinding ActualWidth}" Height="3"
+                           Background="BurlyWood"      HorizontalAlignment="Stretch"    VerticalAlignment="Center" />
+                        <Track Name="PART_Track"     HorizontalAlignment="Stretch" VerticalAlignment="Center" Grid.Row="1" Grid.Column="1"  Width="{TemplateBinding ActualWidth}"  Height="30">
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource GoldSliderThumbStyle}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="MixerVolumeThumbStyle" TargetType="Thumb">
+        <Setter Property="SnapsToDevicePixels" Value="true"/>
+        <Setter Property="OverridesDefaultStyle" Value="false"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Width" Value="14"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Image Source="../images/VolSliderBlackVertical.png" Visibility="{Binding IsRecordingArmed, Converter={StaticResource boolToReverseVisibilityConverter}}"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Slider" x:Key="MixerVolumeSliderStyle">
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition Height="6*" Name="row" />
+                            <RowDefinition Height="auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" />
+                            <ColumnDefinition Width="*" Name="column" />
+                            <ColumnDefinition Width="auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Name="PART_Border"   BorderBrush="Black" BorderThickness="0.5" Margin="2"  Padding="1" Grid.Row="1" Grid.Column="1"    Height="{TemplateBinding ActualHeight}" Width="3"
+                           Background="Gray"    VerticalAlignment="Stretch"    HorizontalAlignment="Center" />
+                        <Track Name="PART_Track"    Width="30" VerticalAlignment="Stretch" HorizontalAlignment="Center" Grid.Row="1" Grid.Column="1"  Height="{TemplateBinding ActualHeight}" >
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource MixerVolumeThumbStyle}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BlackSliderThumbStyle" TargetType="Thumb">
+        <Setter Property="SnapsToDevicePixels" Value="true"/>
+        <Setter Property="OverridesDefaultStyle" Value="false"/>
+        <Setter Property="Height" Value="21"/>
+        <Setter Property="Width" Value="14"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Image Source="../images/SliderThumbBlack.png"></Image>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Slider" x:Key="BlackSliderStyle">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Border   BorderBrush="Black" BorderThickness="0.5" Margin="2"  Padding="1" Height="{TemplateBinding ActualHeight}" Width="3"
+                           Background="Gray"     HorizontalAlignment="Center"    VerticalAlignment="Stretch" />
+                        <Track Name="PART_Track"     VerticalAlignment="Stretch" HorizontalAlignment="Center" Height="{TemplateBinding ActualHeight}"  Width="20">
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource BlackSliderThumbStyle}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style x:Key="ClipGainSliderThumbStyle" TargetType="Thumb">
+        <Setter Property="SnapsToDevicePixels" Value="true"/>
+        <Setter Property="OverridesDefaultStyle" Value="false"/>
+        <Setter Property="Height" Value="31"/>
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Image Source="../images/SliderThumbWhite.png"></Image>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Slider" x:Key="ClipGainSliderStyle">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Border CornerRadius="3" BorderThickness="0.5" BorderBrush="Black">
+                        <Border.Background>
+                            <SolidColorBrush Color="GhostWhite" Opacity="0.5"/>
+                        </Border.Background>
+                        <Grid>
+                            <Border   BorderBrush="Black" BorderThickness="0.7" Margin="1"  Padding="1" Height="{TemplateBinding ActualHeight}" Width="3"
+                           Background="White"     HorizontalAlignment="Center"    VerticalAlignment="Stretch" />
+                            <Track Name="PART_Track"   VerticalAlignment="Stretch" HorizontalAlignment="Center" Height="{TemplateBinding ActualHeight}"  Width="20">
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource ClipGainSliderThumbStyle}" />
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+
+    <Style x:Key="PanSliderThumbStyle" TargetType="Thumb">
+        <Setter Property="SnapsToDevicePixels" Value="true"/>
+        <Setter Property="OverridesDefaultStyle" Value="true"/>
+        <Setter Property="Height" Value="14"/>
+        <Setter Property="Width" Value="21"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Image Source="../images/PanThumb.png"></Image>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Slider" x:Key="PanSliderStyle">
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Border Width="{TemplateBinding ActualWidth}" BorderBrush="Black" BorderThickness="0.85" Background="DimGray" CornerRadius="2" Height="7"/>
+                        <Border   BorderBrush="Black" Margin="0.8" BorderThickness="0, 0.2, 0, 0.2"  Padding="1" Width="{TemplateBinding ActualWidth}" Height="3"
+                           Background="DimGray"     HorizontalAlignment="Stretch"    VerticalAlignment="Center" />
+                        <Track Name="PART_Track" Margin="-5.5, 0, -5.5, 0"  VerticalAlignment="Center"  HorizontalAlignment="Stretch"  Height="17">
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource PanSliderThumbStyle}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5" BorderThickness="0.7" Margin="-0.7, -0.7, 0, 0" BorderBrush="Transparent" />
+                        
+                        <ContentPresenter Name="ContentSite" IsHitTestVisible="False"  Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" 
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" Margin="{TemplateBinding Padding}"  />
+                        <TextBox x:Name="PART_EditableTextBox" Visibility="Hidden"  IsReadOnly="{TemplateBinding IsReadOnly}" TextAlignment="Left"/>
+                        <Popup Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True"  Focusable="False" PopupAnimation="Slide">
+                            <Grid  Name="DropDown" SnapsToDevicePixels="True" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                <Border x:Name="DropDownBorder" Background="GhostWhite" />
+                                <ScrollViewer SnapsToDevicePixels="True">
+                                    <StackPanel IsItemsHost="True" />
+                                </ScrollViewer>
+                            </Grid>
+                        </Popup>
+
+                        <ToggleButton Grid.Column="2" Focusable="false" IsChecked="{Binding Path=IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}" >
+                            <ToggleButton.Template>
+                                <ControlTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="7*" />
+                                            <ColumnDefinition Width="3*" MaxWidth="20" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border x:Name="Border" Grid.Column="0"  Grid.ColumnSpan="2" CornerRadius="3" Background="Transparent" BorderBrush="Black" BorderThickness="1" />
+                                        <Border x:Name="DDBorder" Grid.Column="1" Margin="0.5" BorderThickness="0.7" BorderBrush="Black"  CornerRadius="3" Background="Gray" />
+                                        <Border Grid.Column="0" CornerRadius="3,0,0,3" Margin="1" Background="Transparent"  BorderBrush="Black" BorderThickness="0,0,0,0" />
+                                        <Path x:Name="Arrow" Grid.Column="1"  Fill="Black" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0 0 L 4 4 L 8 0 Z"/>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="ToggleButton.IsMouseOver" Value="true">
+                                            <Setter TargetName="DDBorder" Property="Background" Value="LightGray" />
+                                        </Trigger>
+                                        <Trigger Property="ToggleButton.IsChecked" Value="true">
+                                            <Setter TargetName="DDBorder" Property="Background" Value="LightGray" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+
+
+
+
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+        </Style.Triggers>
+    </Style>
+
+
+</ResourceDictionary>

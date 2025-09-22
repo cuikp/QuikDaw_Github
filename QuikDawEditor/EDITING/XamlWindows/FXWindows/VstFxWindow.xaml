@@ -1,0 +1,268 @@
+﻿<Window x:Class="QuikDawEditor.VstFxWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuikDawEditor.VST"
+        mc:Ignorable="d" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" SizeToContent="Height" LocationChanged="Window_LocationChanged"
+       x:Name="vstfxWin" Title="{Binding TrackName}" Width="500" WindowStartupLocation="Manual" Activated="vstfxWin_Activated" PreviewKeyDown="vstfxWin_PreviewKeyDown"
+        Loaded="vstfxWin_Loaded" >
+
+    <Window.Resources>
+        <!--<ResourceDictionary Source="\EDITING\ResourceDictionaries\ResourceDictionary.xaml"/>-->
+        <ResourceDictionary Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </Window.Resources>
+
+
+    <Grid Background="Transparent" Margin="9, 9, 9, 12" UseLayoutRounding="True"  >
+
+        <Grid.OpacityMask>
+            <VisualBrush Visual="{Binding ElementName=MainBorder}" />
+        </Grid.OpacityMask>
+        <Grid.Effect>
+            <DropShadowEffect BlurRadius="12" Direction="-90" RenderingBias="Quality" ShadowDepth="5" Color="Black" />
+        </Grid.Effect>
+
+        <Border x:Name="MainBorder" BorderBrush="Black" BorderThickness="0.5" CornerRadius="5, 5, 0, 0" >
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFB2AEBF" Offset="1"/>
+                    <GradientStop Color="#FF382F00" Offset="0.497"/>
+                    <GradientStop Color="#FF898E53" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+
+            <DockPanel x:Name="FxDP" Height="580" Margin="1"  ClipToBounds="True" Background="Transparent">
+
+                <DockPanel DockPanel.Dock="Top" Margin="0, 0, 1, 0"  >
+                    <DockPanel.Background>
+                        <SolidColorBrush Color="Transparent" Opacity="0.6"/>
+                    </DockPanel.Background>
+                    
+                    <Button DockPanel.Dock="Right" Margin="2" Click="CloseButton_Click">
+                        <Image Source="/EDITING/images/redx.png" Width="16" />
+                    </Button>
+
+                    <Border BorderBrush="Black" BorderThickness="1, 1, 1, 0" CornerRadius="5, 0, 0, 0" Background="Tan"  >
+                        <DockPanel  x:Name="TitleLabel" PreviewMouseDown="TitleLabel_PreviewMouseDown" PreviewMouseMove="TitleLabel_PreviewMouseMove" PreviewMouseUp="TitleLabel_PreviewMouseUp">
+                            <TextBlock Text="{Binding ElementName=vstfxWin, Path=TitleText}" VerticalAlignment="Center" FontWeight="Bold" Margin="5, 3, 3, 3" DockPanel.Dock="Left" ClipToBounds="True"/>
+                        </DockPanel>
+                    </Border>
+                </DockPanel>
+                
+                <DockPanel DockPanel.Dock="Top" Margin="1">
+                    <DockPanel>
+                        <Border BorderBrush="Black" BorderThickness="0, 0, 0, 1" DockPanel.Dock="Left" >
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Height="15" Margin="0, 0, 0, 0" Background="LightGray">
+                                    <Button DockPanel.Dock="Right" Margin="0, 0, 2, 0" Padding="5, 0, 5, 0" Click="AddFavoritesFolderBut_Click">
+                                        <DockPanel >
+                                            <TextBlock Text="Folder" DockPanel.Dock="Left" FontSize="9"/>
+                                            <Image Source="/EDITING/images/PlusSign.png" Margin="5, 0, 0, 0" Width="12" />
+                                        </DockPanel>
+                                    </Button>
+                                    <TextBlock Foreground="DarkBlue" Margin="5, 0, 0, 0" Text="Favorites"/>
+                                </DockPanel>
+
+                                <TreeView x:Name="VstFxFavoritesTV" FontSize="13"  BorderBrush="Yellow" ItemsSource="{Binding}"  BorderThickness="2" Height="330" Width="250" Background="DimGray"
+                                      TreeViewItem.Collapsed="TreeViewItem_Collapsed" DragOver="VstFxFavoritesTV_DragOver" Drop="VstFxFavoritesTV_Drop" AllowDrop="True" MouseDown="VstFxFavoritesTV_MouseDown" >
+
+                                    <TreeView.ContextMenu>
+                                        <ContextMenu Opened="ContextMenu_Opened">
+                                            <MenuItem Header="Add folder" Click="VstTreeViewMenuItem_Click"/>
+                                        </ContextMenu>
+                                    </TreeView.ContextMenu>
+
+                                    <TreeView.ItemTemplate >
+
+                                        <HierarchicalDataTemplate DataType="{x:Type local:VstFavorite}" ItemsSource="{Binding VstFavorites}"  >
+                                            <StackPanel Orientation="Horizontal" MouseEnter="VstItemStackPanel_MouseEnter" MouseLeave="VstItemStackPanel_MouseLeave"
+                                                     PreviewDragOver="TextBox_PreviewDragOver" PreviewDrop="TextBox_PreviewDrop" AllowDrop="True">
+                                                <Image Source="{Binding iconImageSource}" Width="13" Height="13" Margin="3, 0, 5, 0"/>
+
+                                                <TextBox Foreground="{Binding Foreground}" Cursor="Arrow" BorderThickness="0" IsReadOnly="True" Background="{Binding Background}" Width="200" 
+                                                     Text="{Binding DisplayName, Mode=OneWay}" PreviewMouseDown="DisplayNameTextBox_PreviewMouseDown" PreviewKeyDown="DisplayNameTextBox_PreviewKeyDown"
+                                                     MouseEnter="DisplayNameTextBox_MouseEnter" MouseLeave="DisplayNameTextBox_MouseLeave" Focusable="False"
+                                                    PreviewMouseUp="DisplayNameTextBox_PreviewMouseUp" PreviewMouseMove="DisplayNameTextBox_PreviewMouseMove"
+                                                      ContextMenuOpening="VstTVITextBox_ContextMenuOpening">
+                                                    <TextBox.ContextMenu>
+                                                        <ContextMenu>
+                                                            <MenuItem x:Name="AddSubFolderMI" Header="Add subfolder" Click="VstTVIAddFolderMenuItem_Click"/>
+                                                            <MenuItem x:Name="DelFolderMI" Header="Delete folder" Click="VstTVIRemoveItemMenuItem_Click"/>
+                                                            <MenuItem x:Name="RemovePluginMI" Header="Remove plugin" Click="VstTVIRemoveItemMenuItem_Click"/>
+                                                        </ContextMenu>
+                                                    </TextBox.ContextMenu>
+                                                </TextBox>
+                                                <!--<TextBlock Foreground="{Binding Foreground}" Text="{Binding DisplayDescription}"/>-->
+                                            </StackPanel>
+                                        </HierarchicalDataTemplate>
+                                    </TreeView.ItemTemplate>
+
+                                    <TreeView.ItemContainerStyle>
+
+                                        <Style TargetType="{x:Type TreeViewItem}">
+                                            <Setter Property="IsExpanded" Value="{Binding Path=IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            <Setter Property="Focusable" Value="False" />
+                                            <Setter Property="FontWeight" Value="{Binding Path=FontWeight, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            <Setter Property="Background" Value="Transparent"/>
+                                        </Style>
+
+                                    </TreeView.ItemContainerStyle>
+
+                                </TreeView>
+
+                            </DockPanel>
+                            
+                        </Border>
+
+                        <DockPanel  >
+                           
+                            <Border DockPanel.Dock="Top" Background="LightGray"  BorderThickness="1, 0, 1, 0" BorderBrush="Black" >
+                                <!--<Button DockPanel.Dock="Right" Margin="2" Click="CloseButton_Click">
+                                    <Image Source="/EDITING/images/redx.png" Width="12" />
+                                </Button>-->
+                                <TextBlock Text="All available Vst effects:" FontSize="11" Padding="3, 0, 0, 0" VerticalAlignment="Center"/>
+                            </Border>
+                            
+                            <ListView x:Name="VstEffectsLV" FontSize="12"  HorizontalAlignment="Stretch" BorderBrush="Black" BorderThickness="1" 
+                                          ItemsSource="{Binding ElementName=vstfxwin, Path= VstEffectsReferences}" d:ItemsSource="{d:SampleData ItemCount=5}" ScrollViewer.HorizontalScrollBarVisibility="Hidden" >
+                                <ListView.Background>
+                                    <SolidColorBrush Color="Wheat" Opacity="0.6"/>
+                                </ListView.Background>
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid HorizontalAlignment="Stretch" Width="{Binding ElementName=VstEffectsLV,  Path=ActualWidth}"  IsEnabled="{Binding Path=ReturnedWithoutError}"
+                                              PreviewMouseDown="VstFxItemsGrid_PreviewMouseDown" PreviewMouseUp="VstFxItemsGrid_PreviewMouseUp"  PreviewMouseMove="VstFxItemsGrid_PreviewMouseMove" >
+                                            <Grid.Background>
+                                                <SolidColorBrush Color="White" Opacity="0.1"/>
+                                            </Grid.Background>
+                                            <Grid.ColumnDefinitions>
+                                                <!--<ColumnDefinition Width="1*" />-->
+                                                <ColumnDefinition Width="6*"/>
+                                                <ColumnDefinition Width="4*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <!--<Image Source="/EDITING/images/Synth.png" Width="14" Height="14" IsHitTestVisible="True" />-->
+                                            <!--<Button Grid.Column="0" Padding="0" Width="15" Height="15" Click="AddVstFxnstrumentBut_Clicked" Margin="0, 0, 0, 0">
+                                                <Button.Background>
+                                                    <ImageBrush ImageSource="/EDITING/images/PlusSign.png"/>
+                                                </Button.Background>
+                                            </Button>-->
+                                            <TextBlock Grid.Column="0" Text="{Binding Path=PluginName}" IsHitTestVisible="True"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Path=PluginCategory}"  IsHitTestVisible="True"/>
+                                            <!--<TextBlock Grid.Column="3" Text="{Binding Path=VstDllFile}"/>-->
+
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+
+                        </DockPanel>
+                    </DockPanel>
+                </DockPanel>
+
+                <DockPanel>
+
+
+                    <ListView x:Name="detailsLV"  ItemsSource="{Binding}" DockPanel.Dock ="Bottom" Height="100" Visibility="Collapsed" >
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Width="30">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Image Source="{Binding selBmSource, TargetNullValue={x:Null}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="Name" Width="250" >
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DisplayName}"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="Value" Width="150" DisplayMemberBinding="{Binding Path=DetailValue}" >
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+                    <Grid>
+                        <ScrollViewer HorizontalScrollBarVisibility="Hidden" PreviewMouseWheel="ScrollViewer_PreviewMouseWheel" CanContentScroll="True" Margin="1, 0, 1,1" >
+                            <ListView x:Name="SelectedVstsLV"  Padding="0" HorizontalAlignment="Stretch"  SelectionChanged="SelectedVstsLV_SelectionChanged"  ItemsSource="{Binding}" Background="Gainsboro" 
+                          FontSize="12" AllowDrop="True" Drop="SelectedVstsLV_Drop" DragOver="SelectedVstsLV_DragOver"
+                              PreviewMouseDown="SelectedVstsLV_PreviewMouseDown" PreviewMouseUp="SelectedVstsLV_PreviewMouseUp" PreviewMouseMove="SelectedVstsLV_PreviewMouseMove"  >
+
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="Height" Value="24" />
+                                        <Setter Property="Margin" Value="{Binding Margin}"/>
+                                        <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                                <ListView.View>
+                                    <GridView AllowsColumnReorder="False"  >
+                                        <GridView.ColumnHeaderContainerStyle>
+                                            <Style TargetType="{x:Type GridViewColumnHeader}">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </Style>
+                                        </GridView.ColumnHeaderContainerStyle>
+
+                                        <GridViewColumn Header="Active"  Width="40"  >
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <CheckBox IsChecked="{Binding IsActive}" Checked="ActiveCheckBox_Checked" Unchecked="ActiveCheckBox_Unchecked"  IsEnabled="{Binding Path=ReturnedWithoutError}"/>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Header="Name"  Width="220" >
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Grid>
+                                                        <TextBlock Text="{Binding PluginName}" ToolTip="{Binding VstDllFileFullPath}"/>
+                                                        <Rectangle Width="{Binding ElementName=vstfxWin, Path=ActualWidth}" HorizontalAlignment="Stretch" Height="2" Stroke="Red" Margin="0, 5, 0, 0" 
+                                                           Visibility="{Binding Path=ReturnedWithoutError, Converter={StaticResource boolToReverseVisibilityConverter}}" 
+                                                       StrokeThickness="2"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+
+                                        </GridViewColumn>
+                                        <!--<GridViewColumn Header="Type"  Width="60" DisplayMemberBinding="{Binding PluginCategory}"/>-->
+                                        <!--<GridViewColumn Header="Patch"  Width="120" DisplayMemberBinding="{Binding SelectedProgramName}"/>-->
+                                        <GridViewColumn Width="70"  >
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Open" Click="OpenVstBut_Click" FontSize="11" Visibility="{Binding HasEditor, Converter={StaticResource boolToVisibilityConverter }}" 
+                                                     Padding="4, 1, 4, 1"/>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+
+                                        <GridViewColumn Width="70"   >
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Width="17" Height="17" Click="RemoveVstBut_Click" Padding="2, 1, 2, 1">
+                                                        <Button.Background>
+                                                            <ImageBrush ImageSource="/EDITING/images/redx.png"/>
+                                                        </Button.Background>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </ScrollViewer>
+                        <Button Content="Details" FontSize="11" Padding="7, 1, 7, 1" HorizontalAlignment="Right" VerticalAlignment="Top" Click="DetailsToggleBut_Click"/>
+                    </Grid>
+                </DockPanel>
+
+            </DockPanel>
+
+
+        </Border>
+        
+    </Grid>
+    
+</Window>

@@ -1,0 +1,485 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>QuikDawEditor.ico</ApplicationIcon>
+    <!--<Platforms>x64</Platforms>-->
+    <Platforms>x64</Platforms>
+    <Company>QuikDuckEnterprises</Company>
+    <FileVersion>1.0.4.0</FileVersion>
+    <Version>1.0.14.077</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <!--<PlatformTarget>AnyCPU</PlatformTarget>-->
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="VersionLogs\**" />
+    <EmbeddedResource Remove="VersionLogs\**" />
+    <None Remove="VersionLogs\**" />
+    <Page Remove="VersionLogs\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="CuikPodMicIcon.ico" />
+    <None Remove="EDITING\document.text" />
+    <None Remove="EDITING\GreenGlowLightOrig.png" />
+    <None Remove="EDITING\images\AddMidi.png" />
+    <None Remove="EDITING\images\AddWave.png" />
+    <None Remove="EDITING\images\ArmRecordOff.png" />
+    <None Remove="EDITING\images\ArmRecordOn.png" />
+    <None Remove="EDITING\images\ArrowDownC.png" />
+    <None Remove="EDITING\images\ArrowGeneric.png" />
+    <None Remove="EDITING\images\ArrowRight.png" />
+    <None Remove="EDITING\images\ArrowTransparent.png" />
+    <None Remove="EDITING\images\ArrowUpC.png" />
+    <None Remove="EDITING\images\BlackAdjusterKnob.png" />
+    <None Remove="EDITING\images\check.png" />
+    <None Remove="EDITING\images\ClearContents.png" />
+    <None Remove="EDITING\images\ClipBackgroundBrushLoading.png" />
+    <None Remove="EDITING\images\ClipBackgroundBrushLooped.png" />
+    <None Remove="EDITING\images\clipLoopOff.png" />
+    <None Remove="EDITING\images\clipLoopOn.png" />
+    <None Remove="EDITING\images\Clock.png" />
+    <None Remove="EDITING\images\copyClip.png" />
+    <None Remove="EDITING\images\CutOutClip.png" />
+    <None Remove="EDITING\images\downArrow.png" />
+    <None Remove="EDITING\images\DownVArrow.png" />
+    <None Remove="EDITING\images\Duplicate.png" />
+    <None Remove="EDITING\images\FadeIn.png" />
+    <None Remove="EDITING\images\FadeOut.png" />
+    <None Remove="EDITING\images\FancyL.png" />
+    <None Remove="EDITING\images\FolderIcon.png" />
+    <None Remove="EDITING\images\fxImage.png" />
+    <None Remove="EDITING\images\gainPoints.png" />
+    <None Remove="EDITING\images\GoldKnob.png" />
+    <None Remove="EDITING\images\GoldSlider.png" />
+    <None Remove="EDITING\images\GreenGlowLight.png" />
+    <None Remove="EDITING\images\Hide.png" />
+    <None Remove="EDITING\images\KnobSilver.png" />
+    <None Remove="EDITING\images\linkImageOff.png" />
+    <None Remove="EDITING\images\linkImageOn.png" />
+    <None Remove="EDITING\images\LoadIcon.png" />
+    <None Remove="EDITING\images\Loading.png" />
+    <None Remove="EDITING\images\LoadingEmpty.png" />
+    <None Remove="EDITING\images\LoopButOffImg.png" />
+    <None Remove="EDITING\images\LoopButOnImg.png" />
+    <None Remove="EDITING\images\MenuIcon.png" />
+    <None Remove="EDITING\images\MetronomeOff.png" />
+    <None Remove="EDITING\images\MetronomeOn.png" />
+    <None Remove="EDITING\images\MixerImage.png" />
+    <None Remove="EDITING\images\MixerImageSmall.png" />
+    <None Remove="EDITING\images\MuteButOff.png" />
+    <None Remove="EDITING\images\MuteButOn.png" />
+    <None Remove="EDITING\images\NewProjectIcon.png" />
+    <None Remove="EDITING\images\NormalizeIcon.png" />
+    <None Remove="EDITING\images\Note16th.png" />
+    <None Remove="EDITING\images\Note4th.png" />
+    <None Remove="EDITING\images\Note8th.png" />
+    <None Remove="EDITING\images\NoteBlack.png" />
+    <None Remove="EDITING\images\NoteColored.png" />
+    <None Remove="EDITING\images\NoteHalf.png" />
+    <None Remove="EDITING\images\NoteWhole.png" />
+    <None Remove="EDITING\images\PanKnob.png" />
+    <None Remove="EDITING\images\PanThumb.png" />
+    <None Remove="EDITING\images\PauseButImg.png" />
+    <None Remove="EDITING\images\pauseIcon.png" />
+    <None Remove="EDITING\images\Piano.bmp" />
+    <None Remove="EDITING\images\Piano.png" />
+    <None Remove="EDITING\images\PianoKeyB.png" />
+    <None Remove="EDITING\images\PianoKeyBx.png" />
+    <None Remove="EDITING\images\PianoKeyWC.png" />
+    <None Remove="EDITING\images\PianoKeyWCx.png" />
+    <None Remove="EDITING\images\PianoKeyWL.png" />
+    <None Remove="EDITING\images\PianoKeyWLx.png" />
+    <None Remove="EDITING\images\PianoKeyWR.png" />
+    <None Remove="EDITING\images\PianoKeyWRx.png" />
+    <None Remove="EDITING\images\PlayButImg.png" />
+    <None Remove="EDITING\images\PlayButImgAlt.png" />
+    <None Remove="EDITING\images\playIcon.png" />
+    <None Remove="EDITING\images\PlugInsIcon.png" />
+    <None Remove="EDITING\images\PlusSign.png" />
+    <None Remove="EDITING\images\PlusT.png" />
+    <None Remove="EDITING\images\Preferences.png" />
+    <None Remove="EDITING\images\publishFile.png" />
+    <None Remove="EDITING\images\RecInputOff.png" />
+    <None Remove="EDITING\images\RecMicIcon.png" />
+    <None Remove="EDITING\images\RecordButImg.png" />
+    <None Remove="EDITING\images\RecordStopImg.png" />
+    <None Remove="EDITING\images\RedArrow.cur" />
+    <None Remove="EDITING\images\RedHand.cur" />
+    <None Remove="EDITING\images\redx.png" />
+    <None Remove="EDITING\images\renameicon.png" />
+    <None Remove="EDITING\images\Reverse.png" />
+    <None Remove="EDITING\images\Reversed.png" />
+    <None Remove="EDITING\images\SaveIcon.png" />
+    <None Remove="EDITING\images\SettingsIcon.png" />
+    <None Remove="EDITING\images\SilverBack.jpg" />
+    <None Remove="EDITING\images\SliderThumbBlack.png" />
+    <None Remove="EDITING\images\SliderThumbWhite.png" />
+    <None Remove="EDITING\images\SoloButOff.png" />
+    <None Remove="EDITING\images\SoloButOn.png" />
+    <None Remove="EDITING\images\Speaker.png" />
+    <None Remove="EDITING\images\splitIcon.png" />
+    <None Remove="EDITING\images\StopButImg.png" />
+    <None Remove="EDITING\images\stopIcon.png" />
+    <None Remove="EDITING\images\Synth.png" />
+    <None Remove="EDITING\images\TimeSig34.png" />
+    <None Remove="EDITING\images\TimeSig34x.png" />
+    <None Remove="EDITING\images\TimeSig44.png" />
+    <None Remove="EDITING\images\ToggleMinus.png" />
+    <None Remove="EDITING\images\TogglePlus.png" />
+    <None Remove="EDITING\images\Transpose.png" />
+    <None Remove="EDITING\images\Triplet16th.png" />
+    <None Remove="EDITING\images\Triplet4th - Copy.png" />
+    <None Remove="EDITING\images\Triplet4th.png" />
+    <None Remove="EDITING\images\Triplet8th.png" />
+    <None Remove="EDITING\images\TripletButOff.png" />
+    <None Remove="EDITING\images\TripletButOn.png" />
+    <None Remove="EDITING\images\VertResize.png" />
+    <None Remove="EDITING\images\VolSliderBlackVertical - Copy.png" />
+    <None Remove="EDITING\images\VolSliderBlackVertical.png" />
+    <None Remove="EDITING\images\Wave.png" />
+    <None Remove="EDITING\images\WoodBack.jpg" />
+    <None Remove="EDITING\images\WoodBackD.jpg" />
+    <None Remove="InstallScriptOLD.bat" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.1.0" />
+    <PackageReference Include="NAudio.Core" Version="2.1.0" />
+    <PackageReference Include="NAudio.Midi" Version="2.1.0" />
+    <PackageReference Include="NLayer.NAudioSupport" Version="1.3.0" />
+    <PackageReference Include="NAudio.Lame" Version="2.0.1" />
+    <PackageReference Include="SingleInstanceCore" Version="2.2.2" />
+    <PackageReference Include="Svg" Version="3.4.4" />
+    <PackageReference Include="System.Text.Json" Version="6.0.5" />
+    <PackageReference Include="VST.NET2-Host" Version="2.1.0" />
+    <PackageReference Include="VST.NET2-Plugin" Version="2.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Jacobi.Vst.Core">
+      <HintPath>..\SharedClasses\JacobiVST\Jacobi.Vst.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="EDITING\images\AddWave.png" />
+    <Resource Include="EDITING\images\ArmRecordOff.png" />
+    <Resource Include="EDITING\images\ArmRecordOn.png" />
+    <Resource Include="EDITING\images\ArrowDownC.png" />
+    <Resource Include="EDITING\images\ArrowRight.png" />
+    <Resource Include="EDITING\images\ArrowTransparent.png" />
+    <Resource Include="EDITING\images\ArrowGeneric.png" />
+    <Resource Include="EDITING\images\ArrowUpC.png" />
+    <Resource Include="EDITING\images\BlackAdjusterKnob.png" />
+    <Resource Include="EDITING\images\check.png" />
+    <Resource Include="EDITING\images\ClearContents.png" />
+    <Resource Include="EDITING\images\Clock.png" />
+    <Resource Include="EDITING\images\AddMidi.png" />
+    <Resource Include="EDITING\images\DownVArrow.png" />
+    <Resource Include="EDITING\images\Duplicate.png" />
+    <Resource Include="EDITING\images\LoadingEmpty.png" />
+    <Resource Include="EDITING\images\ClipBackgroundBrushLoading.png" />
+    <Resource Include="EDITING\images\FancyL.png" />
+    <Resource Include="EDITING\images\Hide.png" />
+    <Resource Include="EDITING\images\KnobSilver.png" />
+    <Resource Include="EDITING\images\Loading.png" />
+    <Resource Include="EDITING\images\LoopButOffImg.png" />
+    <Resource Include="EDITING\images\ClipBackgroundBrushLooped.png" />
+    <Resource Include="EDITING\images\MetronomeOn.png" />
+    <Resource Include="EDITING\images\MetronomeOff.png" />
+    <Resource Include="EDITING\images\MixerImageSmall.png" />
+    <Resource Include="EDITING\images\Note16th.png" />
+    <Resource Include="EDITING\images\Note4th.png" />
+    <Resource Include="EDITING\images\Note8th.png" />
+    <Resource Include="EDITING\images\NoteColored.png" />
+    <Resource Include="EDITING\images\NoteHalf.png" />
+    <Resource Include="EDITING\images\NoteWhole.png" />
+    <Resource Include="EDITING\images\PanKnob.png" />
+    <Resource Include="EDITING\images\PanThumb.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="EDITING\images\MixerImage.png" />
+    <Resource Include="EDITING\images\LoopButOnImg.png" />
+    <Resource Include="EDITING\images\PianoKeyB.png" />
+    <Resource Include="EDITING\images\PianoKeyBx.png" />
+    <Resource Include="EDITING\images\PianoKeyWCx.png" />
+    <Resource Include="EDITING\images\PianoKeyWC.png" />
+    <Resource Include="EDITING\images\PianoKeyWLx.png" />
+    <Resource Include="EDITING\images\PianoKeyWL.png" />
+    <Resource Include="EDITING\images\PianoKeyWRx.png" />
+    <Resource Include="EDITING\images\PianoKeyWR.png" />
+    <Resource Include="EDITING\images\Preferences.png" />
+    <Resource Include="EDITING\images\RecInputOff.png" />
+    <Resource Include="EDITING\images\RecInputOn.png" />
+    <Resource Include="EDITING\images\clipLoopOff.png" />
+    <Resource Include="EDITING\images\clipLoopOn.png" />
+    <Resource Include="EDITING\images\copyClip.png" />
+    <Resource Include="EDITING\images\CutOutClip.png" />
+    <Resource Include="EDITING\images\downArrow.png" />
+    <Resource Include="EDITING\images\FadeOut.png" />
+    <Resource Include="EDITING\images\FadeIn.png" />
+    <Resource Include="EDITING\images\fxImage.png" />
+    <Resource Include="EDITING\images\gainPoints.png" />
+    <Resource Include="EDITING\images\GoldKnob.png" />
+    <Resource Include="EDITING\images\GoldSlider.png" />
+    <Resource Include="EDITING\images\GreenGlowLight.png" />
+    <Resource Include="EDITING\images\linkImageOff.png" />
+    <Resource Include="EDITING\images\linkImageOn.png" />
+    <Resource Include="EDITING\images\LoadIcon.png" />
+    <Resource Include="EDITING\images\MenuIcon.png" />
+    <Resource Include="EDITING\images\MuteButOff.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="EDITING\images\MuteButOn.png" />
+    <Resource Include="EDITING\images\NewProjectIcon.png" />
+    <Resource Include="EDITING\images\NormalizeIcon.png" />
+    <Resource Include="EDITING\images\PauseButImg.png" />
+    <Resource Include="EDITING\images\pauseIcon.png" />
+    <Resource Include="EDITING\images\Piano.png" />
+    <Resource Include="EDITING\images\PlayButImg.png" />
+    <Resource Include="EDITING\images\PlayButImgAlt.png" />
+    <Resource Include="EDITING\images\playIcon.png" />
+    <Resource Include="EDITING\images\PlugInsIcon.png" />
+    <Resource Include="EDITING\images\PlusSign.png" />
+    <Resource Include="EDITING\images\PlusT.png" />
+    <Resource Include="EDITING\images\publishFile.png" />
+    <Resource Include="EDITING\images\RecMicIcon.png" />
+    <Resource Include="EDITING\images\RecordStopImg.png" />
+    <Resource Include="EDITING\images\RecordButImg.png" />
+    <Resource Include="EDITING\images\RedArrow.cur" />
+    <Resource Include="EDITING\images\RedHand.cur">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="EDITING\images\redx.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="EDITING\images\renameicon.png" />
+    <Resource Include="EDITING\images\Reverse.png" />
+    <Resource Include="EDITING\images\Reversed.png" />
+    <Resource Include="EDITING\images\SaveIcon.png" />
+    <Resource Include="EDITING\images\SettingsIcon.png" />
+    <Resource Include="EDITING\images\SilverBack.jpg" />
+    <Resource Include="EDITING\images\SliderThumbWhite.png" />
+    <Resource Include="EDITING\images\SliderThumbBlack.png" />
+    <Resource Include="EDITING\images\SoloButOff.png" />
+    <Resource Include="EDITING\images\SoloButOn.png" />
+    <Resource Include="EDITING\images\Speaker.png" />
+    <Resource Include="EDITING\images\splitIcon.png" />
+    <Resource Include="EDITING\images\StopButImg.png" />
+    <Resource Include="EDITING\images\stopIcon.png" />
+    <Resource Include="EDITING\images\Synth.png" />
+    <Resource Include="EDITING\images\TimeSig34.png" />
+    <Resource Include="EDITING\images\TimeSig34x.png" />
+    <Resource Include="EDITING\images\TimeSig44.png" />
+    <Resource Include="EDITING\images\NoteBlack.png" />
+    <Resource Include="EDITING\images\ToggleMinus.png" />
+    <Resource Include="EDITING\images\TogglePlus.png" />
+    <Resource Include="EDITING\images\Transpose.png" />
+    <Resource Include="EDITING\images\Triplet16th.png" />
+    <Resource Include="EDITING\images\Triplet4th - Copy.png" />
+    <Resource Include="EDITING\images\Triplet4th.png" />
+    <Resource Include="EDITING\images\Triplet8th.png" />
+    <Resource Include="EDITING\images\TripletButOff.png" />
+    <Resource Include="EDITING\images\TripletButOn.png" />
+    <Resource Include="EDITING\images\VertResize.png" />
+    <Resource Include="EDITING\images\VolSliderBlackVertical - Copy.png" />
+    <Resource Include="EDITING\images\VolSliderBlackVertical.png" />
+    <Resource Include="EDITING\images\Wave.png" />
+    <Resource Include="EDITING\images\WoodBack.jpg" />
+    <Resource Include="EDITING\images\WoodBackD.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="EDITING\CustomControls\EqualizerIF - Copy.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>EqualizerIF.xaml.cs</DependentUpon>
+    </Compile>
+    <Compile Update="EDITING\CustomControls\MixerControls\MasterMixerTrackControl.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Update="EDITING\XamlWindows\SetupInfoWindow.xaml.cs">
+      <DependentUpon>SetupInfoWindow.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="audio\MetronomeBeat6sec.mp3">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\Acoustica Instruments.dat">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\Acoustica Instruments.data2">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\Acoustica Instruments.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\BassMidi\bass.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\BassMidi\bassmidi.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\BassMidi\BassMidiVsti.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\GeneralMidiList.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="GeneralMidiVst\Reality_GMGS_falcomod.sf2">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="InstallScript.bat">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="VstPlugins\Azurite x64.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="VstPlugins\Classic Chorus.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="VstPlugins\GMulti.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="VstPlugins\GSnap.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="VstPlugins\OrilRiver.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="VstPlugins\Sound Delay.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="EDITING\CustomControls\Knobs\RotatingKnobControl.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\CustomControls\Knobs\GoldAdjusterKnob.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="EDITING\CustomControls\MixerControls\MasterMixerTrackControl.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\CustomControls\RecordingClipControls\MidiRecordingClipControl.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\CustomControls\ClipControl.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\CustomControls\TrackLevelControls\MasterTrackControl.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="EDITING\CustomControls\TrackLevelControls\MasterTrackContentControl.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="EDITING\CustomControls\ClipMidi.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\ResourceDictionaries\MainStyles.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\XamlWindows\FXWindows\MasterTrackFXWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\XamlWindows\FXWindows\VstFxWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="EDITING\XamlWindows\VstiWindow\VstiWindow.xaml">
+      <XamlRuntime>$(DefaultXamlRuntime)</XamlRuntime>
+    </Page>
+    <Page Update="Xaml\ResourceDictionary.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\XamlWindows\SetupInfoWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\XamlWindows\EditorWindow\EditorWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\XamlWindows\ViewJsonWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\CustomControls\EditingControl\EditingControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="EDITING\CustomControls\ClipControl\ClipControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.32.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.32.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.32.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.32.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.32.dll" Link="lamelibs\libmp3lame.32.dll">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.64.dll" Link="lamelibs\libmp3lame.64.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="C:\Users\User\.nuget\packages\vst.net2-host\2.0.3\build\..\runtimes\win10-x64\native\ijwhost.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="C:\Users\User\.nuget\packages\naudio.lame\2.0.0\build\libmp3lame.32.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="VersionLogs\VersionLog.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="EDITING\images\FolderIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="VersionLogs\QuikDawToDo.docx" />
+    <None Include="VersionLogs\Undo Heirarchy.docm" />
+  </ItemGroup>
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="&quot;D:\PROG\VSIX extensions\AutoIncrementBuildNo\AutoIncrementBuildNo\bin\Debug\net6.0\AutoIncrementBuildNo.exe&quot; &quot;$(ProjectPath)&quot;&#xD;&#xA;" />
+  </Target>
+</Project>

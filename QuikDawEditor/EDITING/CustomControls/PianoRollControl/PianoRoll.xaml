@@ -1,0 +1,417 @@
+﻿<UserControl x:Class="QuikDawEditor.PianoRoll"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuikDawEditor" MinHeight="100" 
+             mc:Ignorable="d" d:Width="500" d:Height="250"  Focusable="True" Loaded="PRoll_Loaded" DataContextChanged="PianoRoll_DataContextChanged"
+             IsVisibleChanged="PianoRoll_IsVisibleChanged" PreviewKeyDown="PianoRoll_PreviewKeyDown"  PreviewMouseUp="PianoRoll_PreviewMouseUp"
+             >
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Border BorderThickness="4" BorderBrush="#FF222222" CornerRadius="4" Background="#FF999999">
+            <DockPanel>
+
+                <Border DockPanel.Dock="Left" BorderBrush="Black" BorderThickness="0.5, 0.5, 1.5, 0.5">
+                    <DockPanel Width="30" Background="Gray" LastChildFill="False" >
+
+                        <Button DockPanel.Dock="Top" x:Name="PianoRollPlayBut"  Margin="0.5" Height="25" BorderThickness="1" Click="PlayMidiClipBut_Click" BorderBrush="Black" >
+                            <Button.Background>
+                                <ImageBrush d:ImageSource="/EDITING/images/PlayButImg.png" ImageSource="{Binding MidiPlayButImageSource}"/>
+                            </Button.Background>
+                        </Button>
+                       
+                        <Button DockPanel.Dock="Top" Margin="2, 5, 2, 2" x:Name="ToggleTripletBut" Height="25" Click="ToggleTripletBut_Click"  >
+                            <Button.Background>
+                                <ImageBrush d:ImageSource="/EDITING/images/TripletButOff.png" ImageSource="{Binding TripletButImageSource}"/>
+                            </Button.Background>
+                            <Button.ContextMenu>
+                                <ContextMenu x:Name="TripletSelectCM">
+                                
+                                    <RadioButton GroupName="TripSel" IsChecked="True" VerticalContentAlignment="Center" VerticalAlignment="Center" Checked="Triplet4thRB_Checked" Margin="-25, 5, -65, 2"  >
+                                        <RadioButton.Background>
+                                            <SolidColorBrush Color="Wheat" Opacity="0.2"/>
+                                        </RadioButton.Background>
+                                        <Image Width="18" Height="25" Source="/EDITING/images/Triplet4th.png" />
+                                    </RadioButton>
+                                    <RadioButton GroupName="TripSel" VerticalContentAlignment="Center" VerticalAlignment="Center" Checked="Triplet8thRB_Checked"  Margin="-25, 5, -65, 2"  >
+                                        <RadioButton.Background>
+                                            <SolidColorBrush Color="Wheat" Opacity="0.2"/>
+                                        </RadioButton.Background>
+                                        <Image Width="18" Height="25" Source="/EDITING/images/Triplet8th.png" />
+                                    </RadioButton>
+                                    <RadioButton GroupName="TripSel" VerticalContentAlignment="Center" VerticalAlignment="Center" Checked="Triplet16thRB_Checked"  Margin="-25, 5, -65, 2"  >
+                                        <RadioButton.Background>
+                                            <SolidColorBrush Color="Wheat" Opacity="0.2"/>
+                                        </RadioButton.Background>
+                                        <Image Width="18" Height="25" Source="/EDITING/images/Triplet16th.png" />
+                                    </RadioButton>
+
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+
+                   
+                        <local:MidiNoteTransposeKnob x:Name="MidiNoteTransKnob" HorizontalAlignment="Stretch" MaximumValue="12" MinimumValue="-12" 
+                                                     ValueChanged="MidiNoteTransposeKnob_ValueChanged" Value="0" PreviewMouseDown="MidiNoteTransKnob_PreviewMouseDown"
+                                                     Height="50" Margin="0, 30, 0, 0" DockPanel.Dock="Top" PreviewMouseUp="MidiNoteTransKnob_PreviewMouseUp"/>
+                       
+                        
+                    </DockPanel>
+
+                </Border>
+
+                <DockPanel>
+
+                    <DockPanel>
+
+                        <Grid DockPanel.Dock="Left" Width="80">
+
+                            <DockPanel>
+
+                                <StackPanel Width="{Binding ElementName=PianoDockPanel, Path=ActualWidth}" DockPanel.Dock="Top" Height="19">
+                                    <ComboBox x:Name="SnapToCB" VerticalContentAlignment="Center" Padding="5, 1, 0, 2" SelectedValuePath="Content" SelectionChanged="SnapToCB_SelectionChanged">
+                                        <ComboBoxItem Content="---" IsSelected="True" Tag="No snap"/>
+                                        <ComboBoxItem Content="Whole note" Tag="Snap to 1"/>
+                                        <ComboBoxItem Content="1/2 note" Tag="Snap to 1/2"/>
+                                        <ComboBoxItem Content="1/4 note" Tag="Snap to 1/4"/>
+                                        <ComboBoxItem Content="1/8 note" Tag="Snap to 1/8"/>
+                                        <ComboBoxItem Content="1/16 note" Tag="Snap to 1/16"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+
+                                <ScrollViewer x:Name="UDPianoScrollViewer" DockPanel.Dock="Top" Height="{Binding ElementName=UDScrollViewer, Path=ViewportHeight}"
+                                              HorizontalScrollBarVisibility="Hidden" Margin="0, 1, 0, 0" VerticalScrollBarVisibility="Hidden" PreviewMouseWheel="UDPianoScrollViewer_PreviewMouseWheel" >
+
+                                    <Grid x:Name="PianoKeysGrid" PreviewMouseMove="PianoKeysGrid_PreviewMouseMove" MouseLeave="PianoKeysGrid_MouseLeave" PreviewMouseDown="PianoKeysGrid_PreviewMouseDown" 
+                                        PreviewMouseUp="PianoKeysGrid_PreviewMouseUp"  >
+                                        
+                                    <DockPanel x:Name="PianoDockPanel"  Width="80" VerticalAlignment="Top"  LastChildFill="False" Height="{Binding ElementName=NotesIC, Path=ActualHeight}">
+                                        <DockPanel.Background>
+                                            <ImageBrush ViewportUnits="Absolute"  Viewport="0, -40, 80, 120" TileMode="Tile" ImageSource="pack://application:,,,/QuikDawEditor;component/EDITING/images/Piano.png" />
+
+                                        </DockPanel.Background>
+                                        <Line DockPanel.Dock="Right"  Y1="0" Y2="{Binding ElementName=PianoDockPanel, Path=ActualHeight}" X1="0" X2="0" Stroke="Black" StrokeThickness="1"/>
+
+                                        <Canvas x:Name="NoteNameCanvas" >
+                                            <ItemsControl ItemsSource="{Binding NoteNames}" HorizontalAlignment="Stretch">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <Grid  />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                            </ItemsControl>
+                                        </Canvas>
+                                    </DockPanel>
+
+                                        <ItemsControl x:Name="PianoKeysIC" ItemsSource="{Binding PianoKeys}" HorizontalAlignment="Stretch" Height="{Binding ElementName=NotesIC, Path=ActualHeight}" VerticalAlignment="Top"
+                                                                      >
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <Grid/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Image x:Name="HighlightedKeyImage" Visibility="{Binding PianoKeyVisibility}" Source="{Binding PianoKeySource}" Opacity="{Binding PianoKeyOpacity}"
+                                               Width="78" Margin="{Binding PianoKeyMargin}" VerticalAlignment="Top" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                         
+                                    </Grid>
+
+                                </ScrollViewer>
+
+                                <DockPanel>
+                                    <ComboBox  x:Name="MidiEventViewCB" Background="#FF666677" Foreground="DarkBlue" FontSize="10" SelectedIndex="{Binding SelectedMidiEventIndex}" 
+                                               SelectedValuePath="Text" DockPanel.Dock="Bottom" Height="22"  SelectionChanged="MidiEventViewCB_SelectionChanged" 
+                                               VerticalContentAlignment="Center"  DropDownClosed="MidiEventViewCB_DropDownClosed" >
+                                        <TextBlock Text="Velocities"/>
+                                        <TextBlock Text="Sustain"/>
+                                        <TextBlock Text="Pitch bend"/>
+                                        <TextBlock Text="Modulation"/>
+                                    </ComboBox>
+                                    
+                                    <Label  x:Name="RepLabel" Opacity="0.8" FontSize="12"  Foreground="White" BorderBrush="#9F01000C" BorderThickness="1,1,1,0">
+                                        <Label.Background >
+                                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" Opacity="0.2">
+                                                <GradientStop Color="#FF5A5E5E" Offset="0"/>
+                                                <GradientStop Color="#FF2C3830" Offset="0.695"/>
+                                            </LinearGradientBrush>
+                                        </Label.Background>
+                                    </Label>
+                                </DockPanel>
+
+                            </DockPanel>
+                        </Grid>
+
+
+                        <DockPanel x:Name="TopDB" DockPanel.Dock="Top" Height="20">
+                            <Line HorizontalAlignment="Stretch" DockPanel.Dock="Bottom" Stroke="Black" StrokeThickness="2" X2="{Binding ElementName=TopDB, Path=ActualWidth}"></Line>
+                            <DockPanel DockPanel.Dock="Right" Background="{DynamicResource {x:Static SystemColors.ControlColor}}" Width="{x:Static SystemParameters.VerticalScrollBarWidth}">
+                                <Button x:Name="HideBut" Margin="1"  BorderThickness="0.1" BorderBrush="Gray" Click="HideBut_Click" >
+                                    <Button.Background>
+                                        <ImageBrush ImageSource= "pack://application:,,,/QuikDawEditor;component/EDITING/images/redx.png"/>
+                                    </Button.Background>
+                                </Button>
+                            </DockPanel>
+                            <ScrollViewer x:Name="ScaleScrollViewer" HorizontalScrollBarVisibility="Hidden" Padding="0, 0, 10, 0" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="WorkingGrid_MouseWheel">
+                                <Grid>
+                                    <Grid.LayoutTransform>
+                                        <ScaleTransform ScaleX="{Binding WorkingGridXZoomFac}" ScaleY="1"/>
+                                    </Grid.LayoutTransform>
+                                    <Canvas x:Name="ScaleCanvas" HorizontalAlignment="Left" Width="{Binding ElementName=GridLinesCanvas, Path=ActualWidth}"  Background="#333333"
+                                       PreviewMouseDown="ScaleCanvas_PreviewMouseDown" >
+                                    <!--<Canvas x:Name="ScaleCanvas" HorizontalAlignment="Left" Width="{Binding ElementName=GridLinesCanvas, Path=ActualWidth}"  Background="#FFFFE6C9"
+                                       PreviewMouseDown="ScaleCanvas_PreviewMouseDown" >-->
+
+                                        <ItemsControl ItemsSource="{Binding GridMeasureScaleLines}" HorizontalAlignment="Stretch">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <Grid />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+
+                                        <ItemsControl ItemsSource="{Binding GridMeasureNos}" HorizontalAlignment="Stretch">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <Grid  />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+
+                                        </ItemsControl>
+                                    </Canvas>
+
+                                    <Rectangle x:Name="ScaleMidiPlayPosLine" Width="2" Fill="DarkBlue" HorizontalAlignment="Left" Stroke="Gainsboro"
+                                               Margin ="{Binding ElementName=MidiPlayPosLine, Path=Margin}" >
+                                        <Rectangle.RenderTransform>
+                                            <ScaleTransform ScaleX="{Binding WorkingGridXZoomFacReverse}" ScaleY="1"/>
+                                        </Rectangle.RenderTransform>
+                                    </Rectangle>
+
+                                </Grid>
+                            </ScrollViewer>
+                        </DockPanel>
+
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition d:Height="9*" Height="8.5*" />
+                                <RowDefinition Height="3" />
+                                <RowDefinition x:Name="MidiEventsRow" d:Height="1*" Height="1.5*" />
+                            </Grid.RowDefinitions>
+
+                            <GridSplitter x:Name="EventsGridSplitter" Grid.Row="1" HorizontalAlignment="Stretch" Background="Black" />
+
+                            <DockPanel Grid.Row="2" x:Name="MidiEventsDP" Background="DarkGoldenRod">
+
+                                <Grid>
+                                
+                                <Separator Height="1" HorizontalAlignment="Stretch"  VerticalAlignment="Center" />
+                                
+                                <ScrollViewer x:Name="MidiEventsSV" d:Width="350" HorizontalAlignment="Stretch" HorizontalScrollBarVisibility="Hidden" Width="{Binding ElementName=UDScrollViewer, Path=ViewportWidth}" VerticalScrollBarVisibility="Hidden">
+
+                                        <Grid  x:Name="MidiEventsGrid" VerticalAlignment="Stretch" HorizontalAlignment="Left" Width="{Binding ElementName=MainDockPanel, Path=ActualWidth}"
+                                               PreviewMouseDown="MidiEventsCanvas_PreviewMouseDown" PreviewMouseUp="MidiEventsCanvas_PreviewMouseUp" PreviewMouseMove="MidiEventsCanvas_PreviewMouseMove" >
+                                            <Grid.Background>
+                                                <SolidColorBrush Color="Beige" Opacity="0.1"/>
+                                            </Grid.Background>
+                                            
+                                            <Canvas x:Name="MidiEventsCanvas"  Margin="0, 5, 0, 0"  VerticalAlignment="Stretch"  HorizontalAlignment="Left" Width="{Binding ElementName=MainDockPanel, Path=ActualWidth}" >
+
+                                            <ItemsControl  x:Name="MidiEventsIC"  Background="Transparent" d:Width="300" Width="{Binding ElementName=WorkingGrid, Path=ActualWidth}"
+                                          HorizontalAlignment="Left" Height="{Binding ElementName=MidiEventsCanvas, Path=ActualHeight}" VerticalAlignment="Stretch"  MouseWheel="WorkingGrid_MouseWheel"  >
+
+                                                <ItemsControl.RenderTransform>
+                                                    <ScaleTransform ScaleX="{Binding WorkingGridXZoomFac}" ScaleY="1"/>
+                                                </ItemsControl.RenderTransform>
+
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <Grid  />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid  Width ="{Binding ValueRectThickness}" RenderTransformOrigin="0, 0.5"  HorizontalAlignment="Left" Margin="{Binding ValueLeftPixels, Converter={StaticResource leftXToMarginConverter}}">
+                                                            <Grid.RenderTransform>
+                                                                <ScaleTransform ScaleX="1" ScaleY="{Binding FlipYTransform}"/>
+                                                            </Grid.RenderTransform>
+                                                            <Grid.RowDefinitions>
+                                                                <RowDefinition Height="{Binding ComplementaryDisplayLineHeightPerc, Mode=OneWay}"/>
+                                                                <RowDefinition d:Height="5*" Height="{Binding DisplayLineHeightPerc, Mode=OneWay}" />
+                                                            </Grid.RowDefinitions>
+
+                                                                <Border x:Name="SusArrowBorder" Grid.Row="0" VerticalAlignment="Stretch" Background="{Binding EventBrush}" HorizontalAlignment="Stretch" Visibility="{Binding SustainVisibility}" MaxHeight="100">
+                                                                        <Image Stretch="Fill" Source= "pack://application:,,,/QuikDawEditor;component/EDITING/images/ArrowTransparent.png" />
+                                                                </Border>
+
+                                                                <DockPanel Grid.Row="1" ToolTipService.IsEnabled="True"  VerticalAlignment="Stretch" HorizontalAlignment="Stretch" ToolTip="{Binding DisplayString}"
+                                                                   MouseEnter="MidiEventRect_MouseEnter" MouseLeave="MidiEventRect_MouseLeave" PreviewMouseDown="MidiEventRect_PreviewMouseDown"  
+                                                              PreviewMouseUp="MidiEventRect_PreviewMouseUp" PreviewMouseMove="MidiEventRect_PreviewMouseMove" Visibility="{Binding EventRectVisibility}"  >
+                                                                <DockPanel.Background>
+                                                                    <SolidColorBrush Color="LightGray" Opacity="0.35"/>
+                                                                </DockPanel.Background>
+
+                                                                <Border x:Name="evRect" DockPanel.Dock="Top" BorderThickness="{Binding ValueBorderThickness}" CornerRadius="3, 3, 0, 0"  BorderBrush="Black" Background="{Binding EventBrush}" />
+
+                                                            </DockPanel>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <TextBlock Text="{Binding CurrentValDisplayString}" Panel.ZIndex="1000" Margin="{Binding CurrentValDisplayStringMargin}" Visibility="{Binding CurrentValDisplayStringVisibility}" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="0" >
+                                                <TextBlock.Background>
+                                                    <SolidColorBrush Color="GhostWhite" Opacity="0.4"/>
+                                                </TextBlock.Background>
+                                            </TextBlock>
+
+
+                                            <Border x:Name="EventsSelectRect" Background="Transparent" BorderBrush="Gray" BorderThickness="1" 
+                                                    Visibility="{Binding EventSelVisible, Converter={StaticResource boolToVisibilityConverter}}" 
+                                               Margin="{Binding EventSelMargin}" Width="{Binding EventSelWidthPix}" Height="{Binding EventSelHeightPix}" HorizontalAlignment="Left" VerticalAlignment="Top" 
+                                               IsHitTestVisible="False" />
+
+                                        
+
+                                        </Canvas>
+
+                                        </Grid>
+                                    </ScrollViewer>
+                                
+                                </Grid>
+                                
+                                <DockPanel DockPanel.Dock="Right" Background="Gainsboro"/>
+
+                            </DockPanel>
+
+                               
+                            <ScrollViewer x:Name="UDScrollViewer" HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible" ScrollChanged="UDScrollViewer_ScrollChanged" 
+                              HorizontalAlignment="Stretch"  Padding="0, 0, 10, 0"  PreviewMouseWheel="WorkingGrid_MouseWheel">
+
+                                <DockPanel x:Name="MainDockPanel" Height="{Binding PianoRollHeight}" Grid.Row="0" >
+
+                                    <Grid x:Name="WorkingGrid" Height="{Binding ElementName=MainDockPanel, Path=ActualHeight}" 
+                                              Width="{Binding ElementName=GridLinesCanvas, Path=ActualWidth}" Background="Gray" VerticalAlignment="Top" HorizontalAlignment="Left"  >
+
+                                        <Grid.LayoutTransform>
+                                            <ScaleTransform ScaleX="{Binding WorkingGridXZoomFac}" ScaleY="1"/>
+                                        </Grid.LayoutTransform>
+                                        <Grid.ContextMenu >
+                                            <ContextMenu x:Name="SelEditCM">
+                                                <MenuItem Header="Show midi events" StaysOpenOnClick="True" SubmenuOpened="ShowMidiEventsMI_SubmenuOpened" >
+                                                    <ListBox x:Name="MidiEventsLB" Width="300" Height="350"/>
+                                                </MenuItem>
+                                                <!--<RadioButton x:Name="EnterCMItem" Content="Enter notes" ClickMode="Press" />
+                                                <RadioButton x:Name="SelectCMItem" Content="Select" IsChecked="True" ClickMode="Press"  />-->
+                                                <MenuItem Header="Editing">
+                                                    <MenuItem Header="Quantize" Click="QuantizeMI_Click">
+                                                        <MenuItem.Icon>
+                                                            <Image Source="/EDITING/images/downArrow.png"/>
+                                                        </MenuItem.Icon>
+                                                    </MenuItem>
+                                                </MenuItem>
+                                            </ContextMenu>
+                                        </Grid.ContextMenu>
+
+                                        <ItemsControl Background="#CCCCCC" HorizontalAlignment="Left" VerticalAlignment="Center" ItemsSource="{Binding HorizontalLines}" 
+                                                  Height="{Binding PianoRollHeight}" Width="{Binding NotesGridWidth}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <Grid />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+
+                                        <Canvas x:Name="GridLinesCanvas" Background="Transparent"  HorizontalAlignment="Left" VerticalAlignment="Center" Opacity="{Binding GridLinesCanvasOpacity}"
+                                                  Height="{Binding PianoRollHeight}" d:Width="300" Width="{Binding NotesGridWidth}" Grid.ColumnSpan="2" >
+                                            <ItemsControl ItemsSource="{Binding GridMeasureContentLines}" HorizontalAlignment="Stretch">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <Grid />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                            </ItemsControl>
+                                        </Canvas>
+
+
+                                        <Canvas x:Name="TripletLinesCanvas" Visibility="{Binding TripletOn, Converter={StaticResource boolToVisibilityConverter}}" Background="Transparent"  HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                  Height="{Binding PianoRollHeight}" d:Width="300" Width="{Binding NotesGridWidth}" >
+                                            <ItemsControl ItemsSource="{Binding TripletLines}" HorizontalAlignment="Stretch">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <Grid />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                            </ItemsControl>
+                                        </Canvas>
+
+
+                                        <ItemsControl x:Name="NotesIC" ItemsSource="{Binding MidiNotes}" Background="Transparent" d:Width="300" Width="{Binding NotesGridWidth}" 
+                                                      Height="{Binding PianoRollHeight}"  HorizontalAlignment="Left" Grid.ColumnSpan="2" MouseLeave="NotesIC_MouseLeave"
+                                                      PreviewMouseDown="NotesIC_PreviewMouseDown"   PreviewMouseUp="NotesIC_PreviewMouseUp" PreviewMouseMove="NotesIC_PreviewMouseMove" >
+
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <Grid  />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border HorizontalAlignment="Left" CornerRadius="2.5" VerticalAlignment="Top" Margin="{Binding noteMarginPianoRoll}" Width="{Binding noteWidthPixelsPianoRoll}"
+                                                          Background="{Binding NoteBrush}" BorderThickness="{Binding NoteBorderThickness}" BorderBrush="Black"  Height="{Binding NoteHeight}" ToolTip="{Binding DisplayString}"
+                                                       PreviewMouseUp="NoteRectangle_PreviewMouseUp" MouseLeave="Rectangle_MouseLeave" PreviewMouseMove="NoteRectangle_PreviewMouseMove" PreviewMouseDown="NoteRectangle_PreviewMouseDown">
+                                                        <TextBlock Text="{Binding NoteNameString}" IsHitTestVisible="False" FontSize="10" FontWeight="Bold" Margin="2, 0, 0, 0.7" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                            <TextBlock.LayoutTransform>
+                                                                <ScaleTransform ScaleX="{Binding WorkingGridXZoomFacReverse}" ScaleY="1"/>
+                                                            </TextBlock.LayoutTransform>
+                                                        </TextBlock>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+
+                                        <Border x:Name="NoteSelectRect" Background="Transparent" BorderBrush="Gray" BorderThickness="{Binding NoteSelectBorderThickness}" Visibility="{Binding SelVisible, Converter={StaticResource boolToVisibilityConverter}}" 
+                                               Margin="{Binding SelMargin}" Width="{Binding SelWidthPix}" Height="{Binding SelHeightPix}" HorizontalAlignment="Left" VerticalAlignment="Top" 
+                                               IsHitTestVisible="False" />
+
+
+                                        <Rectangle x:Name="UnusedAreaRectHead" Fill="Firebrick" Opacity="0.25" Width="{Binding UnusedSourceWidthHead}" HorizontalAlignment="Left"  />
+                                        <Rectangle x:Name="UnusedAreaRectTail" Fill="Firebrick" Opacity="0.25" Width="{Binding UnusedSourceWidthTail}" HorizontalAlignment="Right"  />
+
+                                        <Rectangle x:Name="MidiPlayPosLine" Width="2" Fill="Black" HorizontalAlignment="Left" Stroke="DarkBlue"
+                                               Margin ="{Binding CurrentMidiPlayingPosPix, Converter={StaticResource leftXToMarginConverter}}"
+                                                />
+
+                                    </Grid>
+
+
+                                </DockPanel>
+
+                            </ScrollViewer>
+
+                        </Grid>
+
+
+
+
+                    </DockPanel>
+
+                </DockPanel>
+
+            </DockPanel>
+        </Border>
+
+
+    </Grid>
+</UserControl>

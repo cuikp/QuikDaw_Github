@@ -1,0 +1,129 @@
+Acoustic Grand Piano
+Bright Acoustic Piano
+Electric Grand Piano
+Honky-tonk Piano
+Electric Piano 1
+Electric Piano 2
+Harpsichord
+Clavinet
+Celesta
+Glockenspiel
+Music Box
+Vibraphone
+Marimba
+Xylophone
+Tubular Bells
+Dulcimer
+Drawbar Organ
+Percussive Organ
+Rock Organ
+Church Organ
+Reed Organ
+Accordion
+Harmonica
+Tango Accordion
+Acoustic Guitar (nylon)
+Acoustic Guitar (steel)
+Electric Guitar (jazz)
+Electric Guitar (clean)
+Electric Guitar (muted)
+Overdriven Guitar
+Distortion Guitar
+Guitar harmonics
+Acoustic Bass
+Electric Bass (finger)
+Electric Bass (pick)
+Fretless Bass
+Slap Bass 1
+Slap Bass 2
+Synth Bass 1
+Synth Bass 2
+Violin
+Viola
+Cello
+Contrabass
+Tremolo Strings
+Pizzicato Strings
+Orchestral Harp
+Timpani
+String Ensemble 1
+String Ensemble 2
+Synth Strings 1
+Synth Strings 2
+Choir Aahs
+Voice Oohs
+Synth Voice
+Orchestra Hit
+Trumpet
+Trombone
+Tuba
+Muted Trumpet
+French Horn
+Brass Section
+Synth Brass 1
+Synth Brass 2
+65 Soprano Sax
+66 Alto Sax
+67 Tenor Sax
+68 Baritone Sax
+69 Oboe
+70 English Horn
+71 Bassoon
+72 Clarinet
+73 Piccolo
+74 Flute
+75 Recorder
+76 Pan Flute
+77 Blown Bottle
+78 Shakuhachi
+79 Whistle
+80 Ocarina
+81 Lead 1 (square)
+82 Lead 2 (sawtooth)
+83 Lead 3 (calliope)
+84 Lead 4 (chiff)
+85 Lead 5 (charang)
+86 Lead 6 (voice)
+87 Lead 7 (fifths)
+88 Lead 8 (bass + lead)
+89 Pad 1 (new age)
+90 Pad 2 (warm)
+91 Pad 3 (polysynth)
+92 Pad 4 (choir)
+93 Pad 5 (bowed)
+94 Pad 6 (metallic)
+95 Pad 7 (halo)
+96 Pad 8 (sweep)
+97 FX 1 (rain)
+98 FX 2 (soundtrack)
+99 FX 3 (crystal)
+100 FX 4 (atmosphere)
+101 FX 5 (brightness)
+102 FX 6 (goblins)
+103 FX 7 (echoes)
+104 FX 8 (sci-fi)
+105 Sitar
+106 Banjo
+107 Shamisen
+108 Koto
+109 Kalimba
+110 Bag pipe
+111 Fiddle
+112 Shanai
+113 Tinkle Bell
+114 Agogo
+115 Steel Drums
+116 Woodblock
+117 Taiko Drum
+118 Melodic Tom
+119 Synth Drum
+120 Reverse Cymbal
+121 Guitar Fret Noise
+122 Breath Noise
+123 Seashore
+124 Bird Tweet
+125 Telephone Ring
+126 Helicopter
+127 Applause
+128 Gunshot
+Standard Drum Kit

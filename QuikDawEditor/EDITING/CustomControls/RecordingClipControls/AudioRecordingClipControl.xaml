@@ -1,0 +1,75 @@
+﻿<UserControl x:Class="QuikDawEditor.AudioRecordingClipControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"  d:DesignWidth="300"  d:DesignHeight="80" Background="Firebrick"  Visibility="{Binding ClipVisibility}" 
+              Focusable="False" BorderBrush="White" BorderThickness="{Binding RecClipBorderWidth}" 
+              Width="{Binding PixelWidth}" Margin="{Binding ClipMarginPix}"  >
+
+ 
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </UserControl.Resources>
+
+    <Grid >
+
+        <Border BorderBrush="Black" BorderThickness="0, 0.25, 0, 0.25"  ClipToBounds="True" CornerRadius="0, 0, 10, 0"   >
+
+
+            <Grid>
+
+                <DockPanel ClipToBounds="True" >
+
+                    <Border BorderBrush="Black" Height="20" BorderThickness="0.1, 0.5, 0.5, 0.1"   Background="Gainsboro"  Padding="0, 0, 0, 0" DockPanel.Dock="Top">
+                        <Grid>
+                            <DockPanel  LastChildFill="False"  Background="Transparent" />
+                        </Grid>
+                    </Border>
+
+
+                    <Border BorderBrush="Black" BorderThickness="0"  CornerRadius="0, 0, 10, 0"  ClipToBounds="True"  Margin="0" >
+
+                        <Grid HorizontalAlignment="Stretch"   >
+
+                            <Rectangle Height="0.7" Margin="0, 3, 0, 0" Stroke="Black" VerticalAlignment="Center" HorizontalAlignment="Stretch" />
+
+                            <Canvas  HorizontalAlignment="Left" VerticalAlignment="Top" >
+                            
+                                <Path x:Name="RecordingPath" Data="{Binding recordingWavePoints, Converter={StaticResource recPointsToPathConverter}, UpdateSourceTrigger=PropertyChanged}"  
+                                        Stroke="White" StrokeThickness="{Binding PathBorderThickness}" RenderOptions.BitmapScalingMode="NearestNeighbor"  ClipToBounds="True" VerticalAlignment="Top" >
+                                    <Path.Fill>
+                                        <SolidColorBrush Color="ForestGreen" Opacity=".65"/>
+                                    </Path.Fill>
+                                </Path>
+
+                                <Path Data="{Binding ElementName=RecordingPath, Path=Data, UpdateSourceTrigger=PropertyChanged}"  VerticalAlignment="Top"
+                                        Stroke="White" StrokeThickness="{Binding PathBorderThickness}" RenderOptions.BitmapScalingMode="NearestNeighbor"  ClipToBounds="True" >
+                                    <Path.Fill>
+                                        <SolidColorBrush Color="ForestGreen" Opacity=".65"/>
+                                    </Path.Fill>
+                                    <Path.RenderTransform>
+                                        <TransformGroup>
+                                            <ScaleTransform ScaleX="1" ScaleY="-1"/>
+                                            <TranslateTransform X="0" Y="60"/>
+                                        </TransformGroup>
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Canvas>
+
+                        </Grid>
+
+                    </Border>
+                </DockPanel>
+
+
+            </Grid>
+
+        </Border>
+
+
+    </Grid>
+
+
+</UserControl>

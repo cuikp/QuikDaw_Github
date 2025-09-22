@@ -1,0 +1,49 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:localVC="clr-namespace:QuikDawEditor.ValueConverters"  >
+
+    <localVC:InverseConverter x:Key="inverseConverter" />
+    <localVC:HalfInverseConverter x:Key="halfInverseConverter" />
+    <localVC:ArmedToImageConverter x:Key="armedToImageConverter" />
+    <localVC:MuteToImageConverter x:Key="muteToImageConverter" />
+    <localVC:SoloToImageConverter x:Key="soloToImageConverter" />
+    <localVC:TrackTypeToImageConverter x:Key="trackTypeToImageConverter" />
+    <localVC:ShowUnderscoreConverter x:Key="showUnderscoreConverter"/>
+    <localVC:BoolToCollapsedConverter x:Key="boolToCollapsedConverter"/>
+    <localVC:BoolToReverseCollapsedConverter x:Key="boolToReverseCollapsedConverter"/>
+    <localVC:SecToPixConverter x:Key="secToPixConverter"/>
+    <localVC:BoolToSelectionColorConverter x:Key="boolToSelectionColorConverter"/>
+    <localVC:MargLeftToMarginConverter x:Key="margLeftToMarginConverter"/>
+    <localVC:StateToImageBrushConverter x:Key="stateToImageBrushConverter"/>
+    <localVC:MilliSecToPixConverter x:Key="millisecToPixConverter"/>
+    <localVC:MilliSecToZoomedPixConverter x:Key="millisecToZoomedPixConverter"/>
+    <localVC:MSecToMargLeftConverter x:Key="msecToMargLeftConverter"/>
+    <localVC:MSecToMargLeftConverterAdjusted x:Key="msecToMargLeftConverterAdjusted"/>
+    <localVC:LeftMillisecondsToMarginConverterZoomed x:Key="leftMsToMarginConverterZoomed"/>
+    <localVC:LengthMillisecondsToWidthConverter x:Key="lengthMsToWidthConverter"/>
+    <localVC:BoolToVisibilityConverter x:Key="boolToVisibilityConverter"/>
+    <localVC:BoolToReverseVisibilityConverter x:Key="boolToReverseVisibilityConverter" />
+    <localVC:VisibilityToMinHeightConverter x:Key="visibilityToMinHeightConverter" />
+    <localVC:MovedToThicknessConverter x:Key="movedToThicknessConverter"/>
+    <localVC:DBToWidthConverter x:Key="dBToWidthConverter"/>
+
+    <!--<localVC:ClipHeightToScaleYConverter x:Key="clipHeightToScaleYConverter"/>-->
+    <localVC:LeftXToMarginConverter x:Key="leftXToMarginConverter"/>
+    <localVC:RelLoopStartMillisecondsToClipCanvasMarginConverter x:Key="relLoopStartMsToWCMarginConverter"/>
+    <localVC:RelLoopStartMsecToZoomedMarginConverter x:Key="relLoopStartMsecToZoomedMarginConverter"/>
+    <localVC:RelLoopStartMillisecondsToClipUnitBackgroundMarginConverter x:Key="relLoopStartMillisecondsToClipUnitBackgroundMarginConverter"/>
+    <localVC:RecordingPointsToPathConverter  x:Key="recPointsToPathConverter"/>
+    <localVC:GainPointToPathConverter  x:Key="gainPointToPathConverter"/>
+    <localVC:AutoPointToPathConverter  x:Key="autoPointToPathConverter"/>
+    <localVC:GainPointToMarginConverter  x:Key="gainPointToMarginConverter"/>
+    <localVC:AutoPointToMarginConverter  x:Key="autoPointToMarginConverter"/>
+
+    <localVC:BoolToGainPointColorConverter x:Key="boolToGainPointColorConverter"/>
+    <localVC:XFactorToLayoutTransformConverter x:Key="xFactorToLayoutTransformConverter"/>
+    <localVC:XYFactorToLayoutTransformConverter x:Key="xyFactorToLayoutTransformConverter"/>
+    <localVC:DoubleToFloatConverter x:Key="doubleToFloatConverter"/>
+    <localVC:RectConverter x:Key="rectConverter"/>
+    <localVC:ColorStringToBrushConverter x:Key="colorStringToBrushConverter"/>
+
+
+</ResourceDictionary>

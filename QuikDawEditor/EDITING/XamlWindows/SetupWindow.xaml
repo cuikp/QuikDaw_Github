@@ -1,0 +1,171 @@
+﻿<Window x:Class="QuikDawEditor.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:localProp="clr-namespace:QuikDawEditor.Properties"
+        xmlns:local="clr-namespace:QuikDawEditor"
+        mc:Ignorable="d" ShowInTaskbar="False"
+        Title="Setup Window" SizeToContent="WidthAndHeight" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" FontSize="14" FontWeight="Bold" FontFamily="Verdana"
+        PreviewKeyDown="Window_PreviewKeyDown" WindowStyle="None" Topmost="True" AllowsTransparency="True" x:Name="setupWin" Loaded="setupWin_Loaded" >
+    <Window.Background>
+        <ImageBrush/>
+    </Window.Background>
+
+    <Window.Resources>
+        <!--<ResourceDictionary Source="/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>-->
+        <ResourceDictionary  Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </Window.Resources>
+
+
+    <Grid Background="Transparent" Margin="9, 9, 9, 12" UseLayoutRounding="True" >
+
+        <Grid.OpacityMask>
+            <VisualBrush Visual="{Binding ElementName=MainBorder}" />
+        </Grid.OpacityMask>
+        <Grid.Effect>
+            <DropShadowEffect BlurRadius="8" Direction="-90" RenderingBias="Quality" ShadowDepth="5" Color="Black" />
+        </Grid.Effect>
+
+        <Border x:Name="MainBorder" BorderBrush="Black" BorderThickness="2" CornerRadius="10" >
+            <Border.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FFB2AEBF" Offset="1"/>
+                    <GradientStop Color="#FF939283" Offset="0.497"/>
+                    <GradientStop Color="#FF898E53" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+
+            <DockPanel Margin="5, 0, 5, 5" >
+
+
+                <Border  BorderBrush="Transparent" BorderThickness="2" CornerRadius="14" Background="Transparent">
+                    <DockPanel Background="Transparent" Margin="0, 0, 0, 7">
+
+                        <DockPanel LastChildFill="True" Margin=" 2, 5, 2, 0">
+
+
+                            <DockPanel x:Name="LowerDP">
+
+                    
+                                <DockPanel DockPanel.Dock="Top" Margin="10, 20, 20, 0">
+                                    <Button x:Name="DataDirChangeBut"  DockPanel.Dock="Left" Height="28" Width="115" Padding="5" Click="DataDirChangeBut_Click">Data directory:</Button>
+                                    <TextBox x:Name="DataDirectoryTB" IsReadOnly="True" VerticalContentAlignment="Center" Margin="5, 0, 5, 0" 
+                                             DataContext="{x:Static localProp:Settings.Default}" Text="{Binding Path=DataDirectory}"></TextBox>
+                                </DockPanel>
+
+                                <Border Margin="0, 15, 0, 0"  DockPanel.Dock="Top"  BorderBrush="Black" BorderThickness="1">
+                                <DockPanel >
+                                    <DockPanel.Background>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FF854A41"/>
+                                            <GradientStop Color="#FFDBA58C" Offset="0.568"/>
+                                        </LinearGradientBrush>
+                                    </DockPanel.Background>
+
+                                    <DockPanel DockPanel.Dock="Top" Margin="10, 10, 20, 0">
+
+                                        <DockPanel DockPanel.Dock="Right" LastChildFill="False">
+                                        <Button  DockPanel.Dock="Top" VerticalAlignment="Top" Width="80" Padding="5" Background="AliceBlue" Click="OpenSoundMixerBut_Click">
+                                            <DockPanel HorizontalAlignment="Center">
+                                                <Image DockPanel.Dock="Top" Width="25" Source="../images/Speaker.png"></Image>
+                                                <TextBlock Margin="0, 5, 0, 0" VerticalAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center">Sound mixer</TextBlock>
+                                                
+                                            </DockPanel>
+                                        </Button>
+                                            <Button DockPanel.Dock="Bottom" Width="80" Margin="0, 0, 0, 20" x:Name="AsioDriverSettingsBut" Click="AsioDriverSettingsBut_Click" Padding="3">
+                                                <TextBlock FontSize="12" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" HorizontalAlignment="Center">Asio driver settings</TextBlock>
+                                            </Button>
+                                        </DockPanel>
+
+                                        <DockPanel Margin="0, 0, 15, 10">
+                                        <DockPanel DockPanel.Dock="Top" Background="Lavender" Margin="0, 5, 0, 5" >
+                                            <DockPanel HorizontalAlignment="Center" Margin="5">
+                                                <RadioButton x:Name="WaveRadioButton" IsChecked="False" IsEnabled="False" GroupName="RecordIn" Content="Wave" DockPanel.Dock="Left" Click="WaveRadioButton_Click"/>
+                                                <RadioButton x:Name="AsioRadioButton" IsChecked="True" GroupName="RecordIn" Content="Asio" Margin="60, 0, 0, 0" Click="AsioRadioButton_Click"  DockPanel.Dock="Left"/>
+                                            </DockPanel>
+                                        </DockPanel>
+                                        
+                                        <DockPanel  Background="GhostWhite" DockPanel.Dock="Top" Width="450" >
+                                            <GroupBox Header="Record In" FontSize="12" Foreground="Black" Background="GhostWhite" Padding="10">
+                                                <DockPanel VerticalAlignment="Center">
+                                                    <DockPanel >
+                                                                <ComboBox DockPanel.Dock="Right" Padding="5, 5, 0, 0" Background="LightGray" x:Name="AudioInputsCB" VerticalContentAlignment="Center"  
+                                                                  Width="320" DropDownClosed="AudioInputsCB_DropDownClosed" ></ComboBox>
+                                                        <Label DockPanel.Dock="Left" HorizontalContentAlignment="Right">In device:</Label>
+                                                    </DockPanel>
+                                                </DockPanel>
+                                            </GroupBox>
+                                        </DockPanel>
+
+                                                <DockPanel  Background="GhostWhite" DockPanel.Dock="Top"  Width="450" >
+                                            <GroupBox Header="Play Out" FontSize="12" Foreground="Black" Background="GhostWhite" Padding="10">
+                                                <DockPanel VerticalAlignment="Center">
+                                                    <DockPanel>
+                                                                <ComboBox DockPanel.Dock="Right" Padding="5, 5, 0, 0" Background="LightGray" Width="320" x:Name="AudioOutputsCB" VerticalContentAlignment="Center" DropDownClosed="AudioOutputsCB_DropDownClosed"/>
+                                                                <Label HorizontalContentAlignment="Right">Out device:</Label>
+                                                    </DockPanel>
+                                                </DockPanel>
+                                            </GroupBox>
+                                        </DockPanel>
+                                            
+                                        </DockPanel>
+
+                                    </DockPanel>
+
+
+                                    <Border BorderBrush="DarkBlue" BorderThickness="0, 1, 0, 1" Margin="0, 10, 0, 0">
+                                    <DockPanel x:Name="MidiDevicesDP" Background="Gainsboro"  >
+                                        <TextBlock DockPanel.Dock="Top" Text="Midi devices" Margin="2"/>
+                                            <ListView x:Name="MidiInDevicesLB" FontSize="11" ItemsSource="{Binding  midiDevices}" Margin="-1, 0, -1, 0"  Height="100">
+                                                <ListView.View>
+                                                    <GridView>
+                                                        <GridViewColumn Width="400" >
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBlock Text="{Binding DeviceName}"/>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+
+                                                        <GridViewColumn Width="163" >
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBlock Text="{Binding Manufacturer}"/>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                    </GridView>
+                                                </ListView.View>
+                                        </ListView>
+                                    </DockPanel>
+                                    </Border>
+                                </DockPanel>
+                                    
+                                </Border>
+                                
+                                <DockPanel LastChildFill="False" Margin="15"  HorizontalAlignment="Center">
+                                    <Button x:Name="CloseBut" HorizontalAlignment="Center" Background="White" Padding="10" Click="CloseBut_Click"  VerticalAlignment="Center" >Close</Button>
+                                </DockPanel>
+
+                            </DockPanel>
+
+                        </DockPanel>
+
+
+                    </DockPanel>
+                </Border>
+
+
+            </DockPanel>
+        </Border>
+    </Grid>
+
+
+
+
+
+
+
+</Window>

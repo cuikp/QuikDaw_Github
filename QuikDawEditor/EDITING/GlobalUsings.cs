@@ -1,0 +1,27 @@
+﻿global using NAudio.Wave;
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.IO;
+global using System.Text;
+global using System.Windows;
+global using System.Windows.Input;
+global using System.Windows.Media;
+global using System.Text.Json;
+global using System.ComponentModel;
+global using System.Runtime.CompilerServices;
+global using System.Diagnostics;
+global using System.Text.RegularExpressions;
+global using System.Collections.ObjectModel;
+global using System.Windows.Controls;
+global using System.Threading.Tasks;
+global using System.Windows.Threading;
+
+global using QuikDawEditor.VST;
+global using static QuikDawEditor.EDITING.StaticProperties;
+global using static QuikDawEditor.EDITING.MiscMethods;
+global using QuikDawEditor.MiscClasses;
+global using QuikDawEditor.Properties;
+global using QuikDawEditor.Undo;
+global using QuikDawEditor.EditingClasses;
+global using QuikDawEditor.EDITING.MiscClasses;

@@ -1,0 +1,18 @@
+﻿<Window x:Class="QuikDawEditor.ViewJsonWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuikDawEditor"
+        mc:Ignorable="d"
+        Title="View saved Json Window" Height="820" Width="750" x:Name="JsonWindow" WindowStartupLocation="CenterOwner" ContentRendered="JsonWindow_ContentRendered">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" LastChildFill="false" Margin="5">
+            <ComboBox DockPanel.Dock="Right"  Width="200" FontSize="16" Height="24"  x:Name="GoToClipCB"  Margin="0, 0, 25, 0" SelectionChanged="GoToClipCB_SelectionChanged"/>
+            <TextBlock  DockPanel.Dock="Right" Text="Clip no:" VerticalAlignment="Center" Margin="20, 0, 5, 0"/>
+            <ComboBox DockPanel.Dock="Right" HorizontalAlignment="Center" Width="200" FontSize="16" Height="24"  x:Name="GoToTrackCB" SelectionChanged="GoToTrackCB_SelectionChanged"/>
+            <TextBlock  DockPanel.Dock="Right" Text="Track no:" VerticalAlignment="Center"  Margin="20, 0, 5, 0"/>
+        </DockPanel>
+        <TextBox IsReadOnly="True" VerticalScrollBarVisibility="Visible" Foreground="Brown" x:Name="asdfTB" TextWrapping="Wrap" Text="{Binding ElementName=JsonWindow, Path=JsonText}" FontSize="15"></TextBox>
+    </DockPanel>
+</Window>

@@ -1,0 +1,505 @@
+﻿<UserControl x:Class="QuikDawEditor.EditingControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuikDawEditor"
+             xmlns:localMisc="clr-namespace:QuikDawEditor.EDITING.MiscClasses"
+             xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+             xmlns:ui="clr-namespace:QuikDawEditor"
+             mc:Ignorable="d"  x:Name="edControl" AllowDrop="True"  
+             d:DesignHeight="850" d:DesignWidth="1700" PreviewKeyDown="edControl_PreviewKeyDown"
+             BorderThickness="2" BorderBrush="Black" DataContextChanged="edControl_DataContextChanged" >
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition d:Height="490" Height="10*" />
+            <RowDefinition d:Height="10"  Height="0" />
+            <RowDefinition  d:Height="80"   Height="0*" MinHeight="{Binding Path=MixerVisibility, Converter={StaticResource visibilityToMinHeightConverter}}"   />
+        </Grid.RowDefinitions>
+
+
+        <local:HideableGridSplitter  Visibility="{Binding Path=MixerVisibility, FallbackValue=Hidden}" Height="10" d:Height="10" d:Visibility="Visible"  Grid.Row="1" 
+                                            Background="Black" HorizontalAlignment="Stretch"  />
+
+        <local:MixerControl Grid.Row="2" VerticalAlignment="Stretch" d:Visibility="Visible"  Visibility="{Binding Path=MixerVisibility, FallbackValue=Hidden}"/>
+        
+
+        <Grid Grid.Row="0">
+            <Grid x:Name="MainDP" >
+                <Grid.RowDefinitions>
+                    <RowDefinition d:Height="490" Height="10*" />
+                    <RowDefinition d:Height="10"  Height="0"  />
+                    <RowDefinition d:Height="210" Height="0*" DataContext="{Binding pianoRoll}" MinHeight="{Binding PianoRollVisibility, Converter={StaticResource visibilityToMinHeightConverter}}"  />
+                </Grid.RowDefinitions>
+
+
+                <Border x:Name="LowerPanel" Grid.Row="2" VerticalAlignment="Stretch"  DataContext="{Binding pianoRoll}"  BorderBrush="Blue" BorderThickness="1"  d:Visibility="Visible"  
+                        Visibility="{Binding PianoRollVisibility, FallbackValue=Hidden}">
+                    <DockPanel  >
+                        <DockPanel Background="Gray" DockPanel.Dock="Left" d:Width="200"  Width="{Binding ElementName=TrackControlsSV, Path=ActualWidth}"/>
+                        <DockPanel Background="Black" >
+                            <local:PianoRoll x:Name="EdPianoRoll" d:Width="1500" VerticalAlignment="Stretch"   Margin="0, 0, 0, 0" Width="{Binding ElementName=TracksContentGrid, Path=ActualWidth}"  />
+                        </DockPanel>
+                    </DockPanel>
+                </Border>
+
+                <local:HideableGridSplitter Visibility="{Binding ElementName=LowerPanel, Path=Visibility, FallbackValue=Hidden}" Height="10" d:Height="10" d:Visibility="Visible"  Grid.Row="1" 
+                                            Background="Black" HorizontalAlignment="Stretch"  />
+
+                <DockPanel Grid.Row="0">
+
+                    <DockPanel x:Name="LeftDP" DockPanel.Dock="Left" Margin="0, 0.5, 0, 0" Width="{Binding LeftDPWidth}" >
+
+                        <Border BorderBrush="Lavender" BorderThickness="1" Height="18" d:Background="Gray" DockPanel.Dock="Bottom"/>
+
+                        <!--<Border  DockPanel.Dock="Top" BorderThickness="0, 0, 2, 0" BorderBrush="Black" Width="200" Height="{Binding ElementName= ScaleBarSV, Path=ActualHeight}">-->
+                        <Border  DockPanel.Dock="Top" BorderThickness="0, 0, 2, 0" BorderBrush="Black" Height="{Binding ElementName= ScaleBarSV, Path=ActualHeight}">
+                            <DockPanel IsEnabled="{Binding AutomationRecordingEnabled}">
+                                
+                                <DockPanel DockPanel.Dock="Top"   Background="DimGray" LastChildFill="False">
+
+                                    <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center"  TextAlignment="Left"  x:Name="LeftFillerLabel" Width="50" Foreground="Gainsboro" Text="Zoom: 15x" FontSize="10"  Padding="0, 1, 3, 0" />
+                                    
+                                    <!--<Button Content="Master Track" Padding="2, 0, 2, 1"  Click="MasterTrackToggleBut_Click" Margin="2, 0, 0, 0"  FontSize="11" Background="GoldenRod" DockPanel.Dock="Left" Width="68"/>-->
+
+                                    <DockPanel DockPanel.Dock="Right" Margin="0, 0, 15, 0">
+                                        
+                                        <Menu Width="16" Height="16" FontSize="9" x:Name="HiddenTracksMenu"  Background="LightGray" Opacity="0.6" Padding="0" Margin="2, 0, 0, 0"  DockPanel.Dock="Left" 
+                                  Visibility="{Binding HiddenTracksMenuVisible, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Hidden}">
+                                            <MenuItem x:Name="HidTracksMenu" Header="H"  Background="Azure" 
+                                           Padding="3, 1, 3, 1" BorderBrush="Black" BorderThickness="1" >
+                                                <DockPanel  Width="200" Margin="-35, 0, -50, 0">
+                                                    <TextBlock DockPanel.Dock="Top"  FontSize="12" Text="Unhide:"/>
+                                                    <TextBlock DockPanel.Dock="Top" Background="LightSalmon" Padding="3, 1, 3, 1" FontSize="12" Text="Unhide all" MouseDown="ShowAllHiddenTB_MouseDown"/>
+                                                    <ListView x:Name="HiddenTracksLV" ItemsSource="{Binding hiddenTracks}">
+                                                        <ListView.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Visibility="{Binding IsTrackCollapsed, Converter={StaticResource boolToVisibilityConverter}}" Text="{Binding TrackName}" MouseDown="HiddenTrackTB_MouseDown"/>
+                                                            </DataTemplate>
+                                                        </ListView.ItemTemplate>
+                                                    </ListView>
+                                                </DockPanel>
+                                            </MenuItem>
+                                        </Menu>
+
+
+                                        <Button Margin="0, 0, 5, 0" Click="SetRecInBut_Click" Height="18">
+                                            <Image  Source="pack://application:,,,/QuikDawEditor;component/EDITING/images/RecMicIcon.png"/>
+                                            <Button.ContextMenu>
+                                                <ContextMenu x:Name="RecordInputsCM"  >
+                                                    <ContextMenu.BitmapEffect>
+                                                        <DropShadowBitmapEffect Color="LightGray" Softness="5" ShadowDepth="10" Direction="30"/>
+                                                    </ContextMenu.BitmapEffect>
+                                                    <ContextMenu.Template>
+                                                        <ControlTemplate>
+                                                            <DockPanel>
+                                                                <Label DockPanel.Dock="Top" Background="Wheat" BorderBrush="Brown" BorderThickness="2, 2, 2, 0" Content="Record input:" Padding="5, 1, 5, 1"/>
+                                                                <ItemsControl ItemsSource="{Binding RecordInputs}" BorderBrush="Brown" BorderThickness="2">
+                                                                    <ItemsControl.ItemsPanel>
+                                                                        <ItemsPanelTemplate>
+                                                                            <StackPanel/>
+                                                                        </ItemsPanelTemplate>
+                                                                    </ItemsControl.ItemsPanel>
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <DockPanel Background="Gainsboro" PreviewMouseDown="DockPanel_PreviewMouseDown" >
+                                                                                <DockPanel Width="250" >
+                                                                                    <Image Height="18" Margin="2" DockPanel.Dock="Left" Source="{Binding ActiveImageSource}" IsHitTestVisible="False"/>
+                                                                                    <DockPanel Height="20" Margin="6, 0, 0, 0">
+                                                                                        <TextBlock DockPanel.Dock="Left" Height="20"  VerticalAlignment="Center" MouseEnter="TextBlock_MouseEnter" MouseLeave="TextBlock_MouseLeave" Text="{Binding RecordDeviceName}" />
+                                                                                        <TextBlock Height="20" Margin="6, 0, 0, 0" VerticalAlignment="Center" MouseEnter="TextBlock_MouseEnter" MouseLeave="TextBlock_MouseLeave" Text="{Binding RecordInputName}" />
+                                                                                    </DockPanel>
+                                                                                </DockPanel>
+                                                                            </DockPanel>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </DockPanel>
+                                                        </ControlTemplate>
+                                                    </ContextMenu.Template>
+
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
+                                        </Button>
+
+                                        <Button Margin="3, 1, 1, 1" Click="AddNewTrackBut_Click" Height="16">
+                                            <Image  Source="pack://application:,,,/QuikDawEditor;component/EDITING/images/PlusSign.png"/>
+                                            <Button.ContextMenu>
+                                                <ContextMenu x:Name="AddNewTrackCM">
+                                                    <ContextMenu.BitmapEffect>
+                                                        <DropShadowBitmapEffect Color="LightGray" Softness="5" ShadowDepth="10" Direction="30"/>
+                                                    </ContextMenu.BitmapEffect>
+                                                    <MenuItem Header="Add audio track" Click="AddNewAudioTrackBut_Click">
+                                                        <MenuItem.Icon>
+                                                            <Image Source="/EDITING/images/AddWave.png"/>
+                                                            <!--<Image Source="pack://application:,,,/QuikDawEditor;component/EDITING/EDITING/images/AddWave.png"/>-->
+                                                        </MenuItem.Icon>
+                                                    </MenuItem>
+                                                    <MenuItem Header="Add midi track" Click="AddNewMidiTrackBut_Click">
+                                                        <MenuItem.Icon>
+                                                            <Image Source="/EDITING/images/AddMidi.png"/>
+                                                            <!--<Image Source="pack://application:,,,/QuikDawEditor;component/EDITING/images/AddMidi.png"/>-->
+                                                        </MenuItem.Icon>
+                                                    </MenuItem>
+                                                    <MenuItem Header="Add submix track" Click="AddNewSubMixTrackBut_Click">
+                                                        <MenuItem.Icon>
+                                                            <Image Source="/EDITING/images/MixerImageSmall.png"/>
+                                                            <!--<Image Source="pack://application:,,,/QuikDawEditor;component/EDITING/images/MixerImageSmall.png"/>-->
+                                                        </MenuItem.Icon>
+                                                    </MenuItem>
+                                                </ContextMenu>
+                                            </Button.ContextMenu>
+                                        </Button>
+
+                                        <Button Margin="5, 1, 1, 1" Height="16" Click="ToggleAllTracksYScaleBut_Click">
+                                            <Image  Source="pack://application:,,,/QuikDawEditor;component/EDITING/images/VertResize.png"/>
+                                            <!--<Image  Source="/EDITING/images/VertResize.png"/>-->
+                                        </Button>
+
+                                    </DockPanel>
+
+                                    
+                                    
+                                </DockPanel>
+
+                                <Border DockPanel.Dock="Top" BorderThickness="0, 0.5, 0, 0" BorderBrush="Black" Background="LightGray" Height="15">
+                                    <DockPanel LastChildFill="False">
+                                        <Button Content="Master Track" Padding="2, 0, 2, 0"  Click="MasterTrackToggleBut_Click" Margin="2, 0, 0, 0"  FontSize="8" Background="GoldenRod" DockPanel.Dock="Left"/>
+                                        <Button DockPanel.Dock="Right" Background="Beige" BorderBrush="#FF552222" Margin="0, 0, 3, 0" Height="15" Click="ShowLyricLaneBut_Click">
+                                            <Image Source="pack://application:,,,/QuikDawEditor;component/EDITING/images/FancyL.png"/>
+                                            <!--<Image Source="/EDITING/images/FancyL.png"/>-->
+                                        </Button>
+                                    </DockPanel >
+                                </Border>
+
+                                <DockPanel Visibility="{Binding ElementName=LyricBar, Path=Visibility}" Background="{Binding ElementName=LyricBar, Path=Background}"
+                                           Height="{Binding ElementName=LyricBar, Path=Height}" DockPanel.Dock="Top"   LastChildFill="False" >
+                                    <TextBlock Text="Lyric: " DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="16" Foreground="DarkBlue"/>
+                                </DockPanel>
+
+                            </DockPanel>
+
+                        </Border>
+
+
+                        <Grid  >
+                            <Rectangle Stroke="Black" StrokeThickness="2" Margin="0, 0, 0, 0" VerticalAlignment="Stretch" HorizontalAlignment="Right"/>
+                            
+                            <ScrollViewer x:Name="TrackControlsSV"  HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"  PreviewMouseWheel="TrackControlsSV_PreviewMouseWheel"
+                                          Margin="0, 0, 2, 0">
+
+                        
+                                <DockPanel x:Name="TrackControlsAreaDP" HorizontalAlignment="Left" >
+
+                                    <local:MasterTrackControl DockPanel.Dock="Top" DataContext="{Binding MasterTrack}"  Width="{Binding ElementName=LeftDP, Path=Width}"
+                                                          Visibility="{Binding Path=TrackVisibility, FallbackValue=Collapsed}" />
+
+                                <VirtualizingStackPanel Height="{Binding ElementName=TrackContentControlsIC, Path=ActualHeight}" d:Height="490" VerticalAlignment="Top" Background="#FF444444" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+
+                                    <ItemsControl  x:Name="TrackControlsIC" ItemsSource="{Binding Tracks}" VirtualizingStackPanel.IsVirtualizing="True"  
+                                       VerticalAlignment="Top" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="Black" BorderThickness="0.25, 0, 0.25, 0.25">
+                                                    <local:TrackControl Loaded="TrackControl_Loaded" Visibility="{Binding Path=TrackVisibility}"  Width="{Binding ElementName=LeftDP, Path=Width}" 
+                                                                        DragOver="TrackControl_DragOver"  Margin="{Binding TrackMargin}"  />
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </VirtualizingStackPanel>
+                            </DockPanel>
+                            
+                        </ScrollViewer>
+
+                        </Grid>
+                        
+                    </DockPanel>
+
+                    <DockPanel x:Name="TracksFullWidthDP" DockPanel.Dock="Top" Margin="0, 0.5, 0, 0" IsEnabled="{Binding AutomationRecordingEnabled}">
+
+                        <Label BorderBrush="Black" BorderThickness="0.5, 0.4, 0, 0.4" DockPanel.Dock="Right" Background="DarkGray" Width="17.15"/>
+
+                        <Grid>
+                            <ScrollViewer  x:Name="ScaleBarSV" Focusable="False" Background="Gainsboro" Width="{Binding ElementName=TracksContentSV, Path=ViewportWidth}"  
+                                       Padding="0, 0, 0, 0" BorderBrush="Black" BorderThickness=" 0, 0, 0, 1" VerticalScrollBarVisibility="Disabled" 
+                                       HorizontalScrollBarVisibility="Hidden" PreviewKeyDown="ScaleBarSV_PreviewKeyDown" PreviewMouseWheel="EditingControl_MouseWheel" >
+
+                            <Grid >
+
+                                <DockPanel  >
+
+                                   <Grid DockPanel.Dock="Top" x:Name="ScaleBarGrid" Focusable="False" IsHitTestVisible="True" Height="20" Margin="0, 0, 0, 0"  Background="#333333"
+                                              Width="{Binding ElementName=TracksAreaGrid, Path=ActualWidth}" 
+                                            PreviewMouseDown="ScaleBarGrid_MouseDown" MouseUp="ScaleBarGrid_MouseUp" MouseMove="ScaleBarGrid_MouseMove" HorizontalAlignment="Left" >
+
+                                        <local:PlayGridHeader x:Name="playGridHeader"  Background="Black" HorizontalAlignment="Left" VerticalAlignment="Stretch" />
+
+                                      <Line X1="0" HorizontalAlignment="Left" VerticalAlignment="Top" X2="0"  Margin="{Binding projectEndPointMsReal, Converter={StaticResource leftMsToMarginConverterZoomed}}"
+                                      Y1="0" Y2="{Binding ElementName=ScaleBarGrid, Path=ActualHeight, Mode=OneWay}" Stroke="HotPink" StrokeThickness="5" IsHitTestVisible="False">
+
+                                        </Line>
+
+                                        <Ellipse x:Name="StartingBookmarkEllipse" Width="12" Height="16" StrokeThickness="2" Opacity="0.6" Stroke="Blue" Fill="LawnGreen" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    Margin ="{Binding Path= StartingBookmarkMs, Converter={StaticResource msecToMargLeftConverterAdjusted}, Mode=OneWay}" IsHitTestVisible="False"/>
+
+                                    </Grid>
+
+                                    <ItemsControl x:Name="ArrangerBar" Height="15" MinWidth="{Binding ElementName=ScaleBarSV, Path=ActualWidth}"  ItemsSource="{Binding Path=Markers}"  Opacity="0.8" DockPanel.Dock="Top"
+                                          HorizontalAlignment="Left" VerticalAlignment="Stretch" Width="{Binding ElementName=ScaleBarGrid, Path=ActualWidth}" Background="DarkGray" BorderBrush="Black" 
+                                                  BorderThickness="0, 0.8, 0, 0.5" PreviewMouseDown="ArrangerBar_PreviewMouseDown" PreviewMouseMove="ArrangerBar_PreviewMouseMove" PreviewMouseUp="ArrangerBar_PreviewMouseUp" >
+                                        <ItemsControl.ContextMenu>
+                                            <ContextMenu Opened="ScaleBarGridContextMenu_Opened">
+                                                <MenuItem Header="Add marker here" Click="AddMarkerMenuItem_Click"/>
+                                            </ContextMenu>
+                                        </ItemsControl.ContextMenu>
+
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <Grid/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="Black"  HorizontalAlignment="Left" VerticalAlignment="Stretch" Background="{Binding markerBackground}" BorderThickness="0.5" Margin="{Binding markerMargin}" Width="{Binding widthPixels}"
+                                                        IsHitTestVisible="True" PreviewMouseDown="Marker_PreviewMouseDown" PreviewMouseUp="Marker_PreviewMouseUp" PreviewMouseMove="Marker_PreviewMouseMove" MouseLeave="markerBorder_MouseLeave" 
+                                                        MouseEnter="markerBorder_MouseEnter" >
+                                                    <Border.ContextMenu >
+                                                        <ContextMenu Margin="-30, 0, 0, 0" >
+                                                            <MenuItem Header="Rename marker" Margin="0, 0, -50, 0" Click="RenameMarkerMenuItem_Click"/>
+                                                            <MenuItem Header="Delete marker" Margin="0, 0, -50, 0" Click="DeleteMarkerMenuItem_Click"/>
+                                                            <Separator Height="3"/>
+                                                            <local:ColorPicker16 Width="110" Margin="-5, 0, -50, 0" Height="110" MouseDown="ColorPicker16_MouseDown"/>
+                                                        </ContextMenu>
+                                                    </Border.ContextMenu>
+
+                                                    <TextBlock Text="{Binding Name}" HorizontalAlignment="Left" Margin="5, 0, 0, 0" VerticalAlignment="Center" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+
+                                    <ItemsControl x:Name="LyricBar" Background="Wheat"  Visibility="{Binding IsLyricBarVisible, Converter={StaticResource boolToReverseCollapsedConverter}}" Height="28" MinWidth="{Binding ElementName=ScaleBarSV, Path=ActualWidth}"  
+                                                  ItemsSource="{Binding Path=LyricLines}" DockPanel.Dock="Top" HorizontalAlignment="Left" VerticalAlignment="Stretch"  
+                                                  Width="{Binding ElementName=ScaleBarGrid, Path=ActualWidth}" BorderBrush="Black"  BorderThickness="0, 0.8, 0, 0.5" >
+                                        <ItemsControl.ContextMenu>
+                                            <ContextMenu Opened="ScaleBarGridContextMenu_Opened">
+                                                <MenuItem Header="Open lyric editor" Click="OpenLyricEditorMenuItem_Click"/>
+                                            </ContextMenu>
+                                        </ItemsControl.ContextMenu>
+
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <Grid/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="Black" CornerRadius="7" HorizontalAlignment="Left" VerticalAlignment="Stretch" Background="White" BorderThickness="0.5" Margin="{Binding lyricLineMargin}"
+                                                        IsHitTestVisible="True" PreviewMouseDown="lyricBorder_PreviewMouseDown" PreviewMouseUp="lyricBorder_PreviewMouseUp" PreviewMouseMove="lyricBorder_PreviewMouseMove" MouseLeave="lyricBorder_MouseLeave" 
+                                                        MouseEnter="markerBorder_MouseEnter"  Visibility="{Binding  LyricLineVisibility}" ToolTip="{Binding DisplayInfo}" Width="{Binding lyricLineWidth}" >
+
+                                                    <Border.ContextMenu>
+                                                        <ContextMenu Opened="ScaleBarGridContextMenu_Opened">
+                                                            <MenuItem Header="Open lyric editor" Click="OpenLyricEditorMenuItem_Click"/>
+                                                        </ContextMenu>
+                                                    </Border.ContextMenu>
+
+                                                    <localMisc:BindableTextBlock  InlineList="{Binding LineInlines}"  FontSize="14" HorizontalAlignment="Left" Margin="5, 1, 5, 1" VerticalAlignment="Center" />
+                                                    
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+
+                                    </ItemsControl>
+
+
+                                </DockPanel>
+
+
+                                <Grid x:Name="RangeSelectRectFlagsDP"  HorizontalAlignment="Left"  MouseLeave="RangeSelectRectFlagsDP_MouseLeave" Visibility="{Binding ElementName=LoopRangeSelectionBorder, Path=Visibility}" 
+                                           PreviewMouseMove="RangeSelectRectFlagsDP_PreviewMouseMove" PreviewMouseDown="RangeSelectRectFlagsDP_PreviewMouseDown" PreviewMouseUp="RangeSelectRectFlagsDP_PreviewMouseUp"
+                                           Margin="{Binding ElementName=LoopRangeSelectionBorder, Path=Margin}" Width="{Binding ElementName=LoopRangeSelectionBorder, Path=Width}" Height="35">
+                                    <!--<Grid.Background>
+                                        <SolidColorBrush Color="Beige" Opacity="0.1"/>
+                                    </Grid.Background>-->
+                           
+                                    <Polygon x:Name="SelectionStartPolygon" Fill="GreenYellow" Stroke="Maroon" StrokeThickness="2" HorizontalAlignment="Left" >
+                                    <Polygon.Points>
+                                        <Point X="1" Y="4"/>
+                                        <Point X="8" Y="10"/>
+                                        <Point X="1" Y="16"/>
+                                        <Point X="1" Y="33"/>
+                                    </Polygon.Points>
+                                </Polygon>
+                                    <Polygon x:Name="SelectionEndPolygon" Fill="GreenYellow" Stroke="Maroon" StrokeThickness="2" HorizontalAlignment="Right"   >
+                                    <Polygon.Points>
+                                        <Point X="0" Y="4"/>
+                                        <Point X="-8" Y="10"/>
+                                        <Point X="0" Y="16"/>
+                                        <Point X="0" Y="33"/>
+                                    </Polygon.Points>
+                                </Polygon>
+                                </Grid>
+
+
+                                <Border x:Name="PlayLineScaleBar" HorizontalAlignment="Left" VerticalAlignment="Stretch" Width="1.5" Margin="{Binding ElementName=PlayLine, Path=Margin}"  IsHitTestVisible="False"  
+                                  BorderBrush="Black" BorderThickness="0.5, 0, 0.5, 0" >
+                                    <Border.Background>
+                                        <SolidColorBrush Color="DarkViolet" Opacity="0.5"/>
+                                    </Border.Background>
+                                </Border>
+                                
+                                
+                            </Grid>
+                        </ScrollViewer>
+                            
+                            <!--<Grid Margin="2, 1, 0, 0" VerticalAlignment="Top" Visibility="{Binding IsAudioLoading, Converter={StaticResource boolToVisibilityConverter}}" >
+                                <ProgressBar Value ="{Binding AudioLoadingPercent}" Minimum="0" Maximum="1" Height="{Binding ElementName=ScaleBarGrid, Path=ActualHeight}" Foreground="GreenYellow" Background="Gray" HorizontalAlignment="Stretch" />
+                                <TextBlock Text="{Binding AudioLoadingText, FallbackValue=Loading file...}" HorizontalAlignment="Left" Margin="15, 0, 0, 0" VerticalAlignment="Center" />
+                            </Grid>-->
+                            
+                        </Grid>
+
+                    </DockPanel>
+
+                    <Grid x:Name="TracksContentGrid" SizeChanged="TracksContentGrid_SizeChanged" IsEnabled="{Binding AutomationRecordingEnabled}">
+
+                        
+                        <ScrollViewer  x:Name="TracksContentSV" HorizontalAlignment="Left" Padding="0, 0, 0, 0" VerticalAlignment="Center" Width="{Binding ElementName=TracksContentGrid, Path=ActualWidth}"  
+                                  AllowDrop="True"   Drop="TracksContentSV_Drop" DragOver="TracksContentSV_DragOver"   Background="#FF333333" Height="{Binding ElementName=TracksContentGrid, Path=ActualHeight}" 
+                                 HorizontalScrollBarVisibility="Visible" ScrollViewer.ScrollChanged="TracksContentSV_ScrollChanged" VerticalScrollBarVisibility="Visible" Grid.ColumnSpan="2" 
+                                   PreviewMouseWheel="EditingControl_MouseWheel"  SizeChanged="TracksContentSV_SizeChanged" >
+
+                            <Grid x:Name="TracksAreaGrid" VerticalAlignment="Top" HorizontalAlignment="Stretch" Background="#333333" MinWidth="{Binding ElementName=TracksContentSV, Path=ActualWidth}" d:Height="240" d:Width="1500" >
+                            
+
+                                <DockPanel x:Name="TracksAreaDP" VerticalAlignment="Center"   HorizontalAlignment="Left" MinHeight="{Binding ElementName=TracksContentGrid, Path=ActualHeight}" 
+                                           MinWidth="{Binding ElementName=edControl, Path=TracksAreaMinWidth}"  Width="{Binding projectEndPointMs, Converter={StaticResource millisecToPixConverter} }">
+
+                                    <DockPanel.LayoutTransform>
+                                        <ScaleTransform ScaleX="{Binding ViewXZoomFac}" ScaleY="1"/>
+                                    </DockPanel.LayoutTransform>
+                                    
+                                    <local:MasterTrackContentControl DataContext="{Binding MasterTrack}" DockPanel.Dock="Top" PreviewDragOver="MasterTrackContentControl_PreviewDragOver"  Visibility="{Binding Path=TrackVisibility, FallbackValue=Collapsed}" />
+
+                                    <Grid>
+
+                                        <Grid.Background  >
+                                            <ImageBrush Opacity="0.3" RelativeTransform="{Binding GridLinesReverseTransform}" ImageSource="{Binding GridLinesBMP}" Stretch="None"  TileMode="Tile"  ViewportUnits="Absolute" >
+                                                <ImageBrush.Viewport>
+                                                    <MultiBinding Converter="{StaticResource rectConverter}">
+                                                        <Binding Path="GridLinesViewPortWidth"/>
+                                                        <Binding Path="GridLinesViewPortHeight"/>
+                                                    </MultiBinding>
+                                                </ImageBrush.Viewport>
+                                            </ImageBrush>
+                                        </Grid.Background>
+                                  
+
+                                        <ItemsControl x:Name="TrackContentControlsIC" PreviewMouseUp="TrackContentControlsIC_MouseUp" ItemsSource="{Binding Tracks}" AllowDrop="True"
+                                              MinWidth="{Binding ElementName=TracksContentGrid, Path=ActualWidth}" PreviewDragOver="TrackContentControlsIC_PreviewDragOver" MouseMove="TrackContentControlsIC_MouseMove"
+                                               Padding="0"  MouseDown="TrackContentControlsIC_MouseDown" >
+                                            <!--<ItemsControl.Background>
+                                                <SolidColorBrush Color="Azure" Opacity="0.15"/>
+                                            </ItemsControl.Background>-->
+
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <DockPanel Visibility="{Binding Path=TrackVisibility}" >
+                                                        <local:TrackContentControl HorizontalAlignment="Left" DockPanel.Dock="Top" Width="{Binding ElementName=TrackContentControlsIC, Path=ActualWidth}" AllowDrop="True" 
+                                                                     ChildClipMoved="TrackContentControl_ChildClipMoved" />
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+
+                                        </ItemsControl>
+
+                                        <!--</VirtualizingStackPanel>-->
+
+                                        <DockPanel Visibility="{Binding ClipGainSliderVisibility, FallbackValue=Hidden}" Margin="{Binding ClipGainSliderMargin}" HorizontalAlignment="Left" VerticalAlignment="Top" RenderTransform="{Binding GridLinesReverseTransform}" >
+                                            <TextBlock DockPanel.Dock="Top" Text="{Binding GainSliderValue, StringFormat={}{0:#0.0}}" Background="GhostWhite" Foreground="DarkBlue" FontWeight="Bold"/>
+                                            <Slider   Style="{DynamicResource ClipGainSliderStyle}"  Focusable="False" HorizontalAlignment="Left" LostFocus="ClipGainSlider_LostFocus"
+                                                Orientation="Vertical"   Height="75" Width="12"  Minimum="-3" Maximum="3"  
+                                               Value="{Binding GainSliderValue}"  ValueChanged="ClipGainSlider_ValueChanged" PreviewMouseUp="ClipGainSlider_PreviewMouseUp" PreviewMouseDown="ClipGainSlider_PreviewMouseDown" >
+                                            </Slider>
+                                        </DockPanel>
+
+                                        <Image DataContext="{Binding clipFloatCanvas}"  HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="None" Margin="{Binding imgMargin}"
+                                            Width="{Binding Path=Width}" Height="{Binding Path=Height}" RenderOptions.BitmapScalingMode="Fant" UseLayoutRounding="True" SnapsToDevicePixels="True" 
+                                            Source="{Binding Path=imgSource}" Visibility="{Binding ImageVisibility}" IsHitTestVisible="False" AllowDrop="True" >
+                                            <Image.RenderTransform>
+                                                <ScaleTransform ScaleX="{Binding scaleTransformX}" ScaleY="1"/>
+                                            </Image.RenderTransform>
+                                        </Image>
+
+
+                                        <Rectangle x:Name="ClipSelectionRectangle" Margin="{Binding rectMargin}" Width="{Binding rectWidth}"  Height="{Binding rectHeight}" 
+                                           Stroke="White" StrokeDashArray="0, 1, 2" StrokeThickness="1.3"
+                                           Visibility="{Binding Path=IsVisible, Converter={StaticResource boolToVisibilityConverter}}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                            <Rectangle.LayoutTransform>
+                                                <ScaleTransform ScaleX="{Binding ScaleFactorX}"  ScaleY="1"/>
+                                            </Rectangle.LayoutTransform>
+                                        </Rectangle>
+
+
+                                    </Grid>
+                                </DockPanel>
+
+                                <Border x:Name="PlayLine" HorizontalAlignment="Left" Width="1.5" Margin="{Binding Path=CurrentPlayPosPixels, Mode=OneWay, Converter={StaticResource leftXToMarginConverter}}"  IsHitTestVisible="False"  
+                                        BorderBrush="DarkViolet" BorderThickness="0.5, 0, 0.5, 0" Background="Black" />
+
+                                <Border x:Name="LoopRangeSelectionBorder" BorderBrush="Maroon" BorderThickness="2" Width="{Binding LoopRangeWidthPix}" HorizontalAlignment="Left" Margin="{Binding LoopRangeMargin}"
+                                        Visibility="{Binding Path=LoopRangeSelected, Converter={StaticResource boolToVisibilityConverter}}" 
+                                        MouseMove="LoopRangeSelectionRect_MouseMove" MouseDown="LoopRangeSelectionRect_MouseDown" MouseUp="LoopRangeSelectionRect_MouseUp" MouseLeave="LoopRangeSelectionRect_MouseLeave">
+                                    <Rectangle  IsHitTestVisible="False" Fill="{Binding LoopRangeSelectionBrush}"   
+                                       VerticalAlignment="Stretch" HorizontalAlignment="Stretch"   >
+                                    </Rectangle>
+                                </Border>
+
+                            </Grid>
+
+                        </ScrollViewer>
+
+
+                        <DockPanel Background="White" x:Name="WaveLoopDropForm" Opacity="0.2" Margin="-15, -15, 0, 0" Visibility="Collapsed"
+                                                   Height="{Binding ElementName=TracksContentSV, Path=ViewportHeight}" Width="{Binding ElementName=TracksContentSV, Path=ViewportWidth}">
+                            <WindowsFormsHost   Margin="0"  AllowDrop="True">
+                                <WindowsFormsHost.Background>
+                                    <ImageBrush ImageSource="{Binding ProjectSnapshot}" Opacity="0.5" Stretch="None" AlignmentX="Left"  AlignmentY="Top"/>
+                                </WindowsFormsHost.Background>  
+                                
+                                <wf:Label AllowDrop="True" Text="DROP LOOPS" ForeColor="GhostWhite" Font="Times New Roman, 36" TextAlign="MiddleCenter" Dock="Fill" BackColor="Transparent" 
+                                           DragOver="WinFormsLabel_DragOver" DragEnter="WinFormsLabel_DragEnter" DragDrop="WinFormsLabel_DragDrop" />
+                            </WindowsFormsHost>
+                        </DockPanel>
+
+
+
+                    </Grid>
+
+                </DockPanel>
+
+
+            </Grid>
+
+
+            <Image DataContext="{Binding trackFloatCanvas}" HorizontalAlignment="Left" VerticalAlignment="Top" Stretch="UniformToFill" Margin="{Binding imgMargin}"
+                   Width="{Binding Path=Width}" Height="{Binding Path=Height}" RenderOptions.BitmapScalingMode="Fant" UseLayoutRounding="True" SnapsToDevicePixels="True" 
+                   Source="{Binding Path=imgSource}" Visibility="{Binding ImageVisibility}" IsHitTestVisible="False" AllowDrop="True" DragOver="FloatImage_DragOver" Drop="FloatImage_Drop" >
+            </Image>
+
+    
+        </Grid>
+
+    </Grid>
+
+
+</UserControl>

@@ -1,0 +1,36 @@
+﻿<Window x:Class="QuikDawEditor.SplashWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuikDawEditor" x:Name="splashwin"
+        mc:Ignorable="d" WindowStyle="None" Topmost="True" WindowStartupLocation="CenterScreen"  AllowsTransparency="True" ResizeMode="NoResize"
+         Height="260" Width="340" PreviewKeyDown="Window_PreviewKeyDown" PreviewMouseDown="Window_PreviewMouseDown">
+    <Window.Background>
+        <ImageBrush ImageSource="/EDITING/images/MixerImage.png" Opacity="0.55"/>
+    </Window.Background>
+    <Window.BitmapEffect>
+        <DropShadowBitmapEffect Color="Gray" Softness="30" ShadowDepth="10" Direction="190"/>
+    </Window.BitmapEffect>
+    <Border BorderBrush="Black" BorderThickness="1">
+    <Grid>
+        <Border BorderBrush="DarkBlue"  BorderThickness="2.5" CornerRadius="10" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Border.Background>
+                <SolidColorBrush Color="LightGreen" Opacity="0.7"/>
+            </Border.Background>
+
+            <DockPanel Margin="20">
+            <TextBlock DockPanel.Dock="Top" Text="QuikDaw" FontSize="45" HorizontalAlignment="Center" FontWeight="Bold"  ></TextBlock>
+                    <TextBlock x:Name="InfoTB" DockPanel.Dock="Top"  Margin="0, 30, 0, 0" Foreground="Violet"   FontSize="16" FontWeight="Normal" HorizontalAlignment="Center" 
+                       Text="{Binding ElementName= splashwin, Path=CurrOperation}">
+                        <TextBlock.Effect>
+                            <DropShadowEffect ShadowDepth="2"  Direction="330" Color="Black"  Opacity="0.95" BlurRadius="4"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock x:Name="InfoTB2" Margin="0, 30, 0, 0" Foreground="DarkMagenta" FontSize="16"  HorizontalAlignment="Center" Text=""/>
+
+        </DockPanel>
+        </Border>
+    </Grid>
+    </Border>
+</Window>

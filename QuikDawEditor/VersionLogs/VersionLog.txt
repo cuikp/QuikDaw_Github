@@ -1,0 +1,9 @@
+- Initial Undo capability added 
+- Initial Shortcut keys capability added
+- Shift+Wheel = Scroll tracks (w/ settable speed)
+- RangeSelectRectangle color reflects ProjectLoopOn state
+- Made clips extendable to right (empty)
+- Record automation volume/pan Ok
+- Arranger bar improvements
+- Future mixer space provided
+- Midi pitch/sustain/modulation added

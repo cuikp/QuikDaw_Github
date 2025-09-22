@@ -1,0 +1,460 @@
+﻿<Window x:Class="QuikDawEditor.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuikDawEditor"
+        mc:Ignorable="d"
+        Title="QuikDaw" Height="650" MinHeight="250" MinWidth="1100" BorderBrush="Black" BorderThickness="1" Width="1720" Closing="Window_Closing" 
+        WindowState="Maximized" WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown" PreviewMouseDown="edWin_PreviewMouseDown" x:Name="edWin"  
+        ContentRendered="edWin_ContentRendered" IsEnabled="False"  AllowDrop="True"   >
+
+    <Window.Resources>
+        <ResourceDictionary Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </Window.Resources>
+
+
+    <Grid>
+
+        <Grid PreviewMouseDown="TotalDP_PreviewMouseDown" >
+
+            <DockPanel  x:Name="TotalDP" Background="LightYellow"  >
+
+
+                <DockPanel x:Name="UpperDP" DockPanel.Dock="Top "  Margin="0"  >
+                    <DockPanel.Background>
+                        <ImageBrush ImageSource="/EDITING/images/WoodBackD.jpg"/>
+                    </DockPanel.Background>
+
+                    <DockPanel Margin="10, 5, 10, 5">
+
+                        <Border BorderBrush="Black" BorderThickness="1" Height="54" Margin="30, 0, 0, 0" >
+
+                            <DockPanel x:Name="ControlPanelDP"  >
+
+                                <Border  Height="33" Width="Auto" DockPanel.Dock="Left" Margin="0, 0, 0, 0" HorizontalAlignment="Left"  Background="Gray" VerticalAlignment="Center" BorderBrush="Black" BorderThickness="0.5, 0.5, 0.5, 1.5" Padding="10, 2, 10, 2">
+                                    <DockPanel  >
+
+                                        <Button x:Name="DragWaveLoopsModeBut" Background="Azure" VerticalContentAlignment="Center" Click="WaveLoopsBut_Click" FontSize="10" Content="Drag wave loops" DockPanel.Dock="Right" Margin="10, 2, 0, 2" Padding="5, 1, 5, 2"/>
+
+                                        <DockPanel LastChildFill="False" DockPanel.Dock="Top">
+                                            <Label DockPanel.Dock="Left" Height="22"  VerticalAlignment="Stretch" VerticalContentAlignment="Center" Background="{Binding NeedsSavingBackground}" Width="360" 
+                                             PreviewMouseDoubleClick="ProjectNameLabel_PreviewMouseDoubleClick"  FontWeight="Bold" FontSize="14"  BorderBrush="Black" BorderThickness="1"  Padding="7, 0, 7, 0" Content="{Binding ProjectName}">
+                                            </Label>
+                                        </DockPanel>
+                                    </DockPanel>
+                                </Border>
+
+
+                                <DockPanel x:Name="ControlsDP" IsEnabled="False" HorizontalAlignment="Center"  LastChildFill="False" >
+                                    <DockPanel x:Name="ProjectOpsDP" LastChildFill="False" IsEnabled="True" DockPanel.Dock="Left"  Margin="2" HorizontalAlignment="Right" >
+                                        <Border BorderBrush="Black" BorderThickness="0.5" DockPanel.Dock="Right" Padding="2" Margin="13, 4, 13, 4">
+                                            <Border.Background>
+                                                <SolidColorBrush Color="Brown" Opacity="0.5"/>
+                                            </Border.Background>
+                                            <TextBlock x:Name="TotalTimeCodeTB"  FontFamily="Courier"   Padding="7, 2, 7, 2" FontWeight="Bold" FontSize="14" 
+                                           LineStackingStrategy="BlockLineHeight" Text="{Binding Path=TotalTimeCodeString,FallbackValue=10:10:10,   Mode=OneWay}" VerticalAlignment="Center"  TextAlignment="Center">
+
+                                        </TextBlock>
+                                        </Border>
+                                        <Grid>
+
+                                            <DockPanel x:Name="PlayControlDP" DockPanel.Dock="Right"  IsEnabled="{Binding AudioDeviceOK}"  >
+
+                                                <Border BorderBrush="Black" DockPanel.Dock="Right"  BorderThickness="0, 2.5, 2.5, 2.5"  Height="42" Background="CadetBlue" Margin="0, 0, 4, 0"   >
+                                                    <Grid>
+                                                        <Button x:Name="RecordBut" Width="32" Margin="11, 2.5, 11, 2.5" BorderBrush="Black"  BorderThickness="0" Click="RecordBut_Click" 
+                                                    Focusable="False" IsEnabled="{Binding RecordButEnabled}"  >
+                                                            <Button.Background>
+                                                                <ImageBrush ImageSource="{Binding RecButImgSource, FallbackValue={StaticResource DefaultRecButImage}}"  />
+                                                            </Button.Background>
+                                                        </Button>
+                                                        <Ellipse  Width="30"  Height="30" Visibility="{Binding RecordButEnabled, Converter={StaticResource boolToReverseVisibilityConverter}}"  HorizontalAlignment="Center"  VerticalAlignment="Center"  Fill="Gray"  Opacity="0.7" />
+                                                    </Grid>
+                                                </Border>
+
+                                                <Border BorderBrush="Black" BorderThickness="2.5"  Height="42" Background="CadetBlue" Margin="4, 0, 0, 0"   >
+                                                    <Grid>
+                                                        <DockPanel LastChildFill="False" >
+                                                            <ComboBox x:Name="SnapToCB" Background="LightGray" Width="40" Padding="0, 0, 5, 0" Margin="3, 4, 3, 4" SelectedIndex="5"  BorderBrush="Black" BorderThickness="1.5"  DropDownClosed="SnapToCB_DropDownClosed" VerticalContentAlignment="Center" HorizontalContentAlignment="Left" >
+                                                                <ComboBoxItem>
+                                                                    <TextBlock Width="16" Text="--"/>
+                                                                </ComboBoxItem>
+                                                                <ComboBoxItem>
+                                                                    <Image Width="14"  Source="/EDITING/images/NoteWhole.png"/>
+                                                                </ComboBoxItem>
+                                                                <ComboBoxItem>
+                                                                    <Image Width="14"  Source="/EDITING/images/NoteHalf.png"/>
+                                                                </ComboBoxItem>
+                                                                <ComboBoxItem>
+                                                                    <Image  Width="14" Source="/EDITING/images/Note4th.png"/>
+                                                                </ComboBoxItem>
+                                                                <ComboBoxItem>
+                                                                    <Image  Width="14" Source="/EDITING/images/Note8th.png"/>
+                                                                </ComboBoxItem>
+                                                                <ComboBoxItem >
+                                                                    <Image  Width="14" Source="/EDITING/images/Note16th.png"/>
+                                                                </ComboBoxItem>
+                                                            </ComboBox>
+
+                                                            <local:NumericSpinner x:Name="BeatsMinNS" MinValue="10" MaxValue="240" Width="60" Background="Transparent" Foreground="DarkGray" Focusable="False"  Padding="0" Margin="1, 2, 1, 2"
+                                                                             ValueChanged="BeatsMinNS_ValueChanged"   Value="{Binding BeatsPerMinuteProject, FallbackValue=100}" FontWeight="Bold" FontSize="20" />
+
+                                                            <Border Background="Silver" DockPanel.Dock="Left" Width="30" Margin="{Binding ElementName=StopBut, Path=Margin}" CornerRadius="6" >
+                                                                <Button  Click="PlayScaleToggleBut_Click" Focusable="False" Background="DarkGray" PreviewMouseRightButtonDown="PlayScaleBut_PreviewMouseRightButtonDown" >
+                                                                    <Button.Content>
+                                                                        <Image d:Source="/EDITING/images/TimeSig44.png" Margin="1" Source="{Binding  Path=PlayScaleImageSource}" Stretch="Fill" />
+                                                                    </Button.Content>
+                                                                </Button>
+                                                            </Border>
+
+                                                            <TextBlock x:Name="TimeCodeTB" Width="120" TextAlignment="Center" FontSize="30" FontFamily="Courier" Text="{Binding Path=PlayTimeCodeString, FallbackValue=00:00:00, Mode=OneWay}" VerticalAlignment="Center" Margin="5, 5, 5, 0" FontWeight="Bold"></TextBlock>
+                                                            <Button x:Name="StopBut" Background="Transparent" Width="50" Margin="5, 3, 5, 2" BorderBrush="Transparent"  BorderThickness="0" Click="StopBut_Click" Focusable="False"  >
+                                                                <Button.Content>
+                                                                    <Image  Source="/EDITING/images/StopButImg.png"/>
+                                                                </Button.Content>
+                                                            </Button>
+                                                            <Button x:Name="PlayBut" Background="Transparent" Width="50" Click="PlayBut_Click" Margin="{Binding ElementName=StopBut, Path=Margin}" BorderThickness="0" BorderBrush="Transparent" Focusable="False" >
+                                                                <Button.Content>
+                                                                    <Image  Source="{Binding Path=PlayButImageSource, FallbackValue={StaticResource DefaultPlayButImage}}"/>
+                                                                </Button.Content>
+                                                            </Button>
+
+                                                            <Button x:Name="LoopBut" Width="30" Visibility="{Binding Path=LoopRangeRectSelected, Converter={StaticResource boolToVisibilityConverter}}" 
+                                                                    Click="LoopToggleBut_Click" Margin="{Binding ElementName=StopBut, Path=Margin}"  BorderThickness="0"  BorderBrush="Transparent" Focusable="False" >
+                                                                <Button.Background>
+                                                                    <ImageBrush ImageSource="{Binding Path=LoopButImageSource, FallbackValue={StaticResource DefaultLoopButImage}}"/>
+                                                                </Button.Background>
+                                                            </Button>
+
+                                                        </DockPanel>
+
+                                                        <Rectangle Fill="Gray" Opacity="0.7" Visibility="{Binding ControlsDPCoverVisible, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Hidden}"/>
+
+
+                                                    </Grid>
+                                                </Border>
+
+                                            </DockPanel>
+
+                                        </Grid>
+
+                                    </DockPanel>
+
+                                    <DockPanel  Background="Transparent" DockPanel.Dock="Right"  Width="250" MinWidth="50" VerticalAlignment="Center" Margin="5, -10, 10, 0"  >
+                                        <TextBlock DockPanel.Dock="Top" Text="Sections:" Margin="7, 0, 0, 0" Foreground="PaleTurquoise" Padding="0" FontWeight="Bold" />
+                                        <ComboBox x:Name="MarkersCB" Background="LightGray" DockPanel.Dock="Right" VerticalAlignment="Center" ItemsSource="{Binding Markers}" DisplayMemberPath="DispString" Focusable="False" 
+                                                  DropDownClosed="MarkersCB_DropDownClosed"  Margin="5, 0, 0, 0"  VerticalContentAlignment="Center" FontSize="14" />
+
+                                    </DockPanel>
+
+                                </DockPanel>
+
+                            </DockPanel>
+                        </Border>
+
+                    </DockPanel>
+
+
+                </DockPanel>
+
+                <Border BorderBrush="Black" BorderThickness="0, 1, 0, 0" DockPanel.Dock="Bottom" Height="20" Background="Wheat" >
+                    <TextBlock VerticalAlignment="Center" Margin="5, 0, 0, 0" Text="{Binding ElementName=edWin, Path=DisplayInfoText, Mode=OneWay}"/>
+                </Border>
+
+                <Border BorderBrush="Black" BorderThickness="1" Background="DimGray">
+                    <Grid>
+                        <local:EditingControl x:Name="MainEditor" Visibility ="Hidden" CoverMessageInvoked="MainEditor_CoverMessageInvoked" 
+                                          MarkersCBSelectionChanged="MainEditor_MarkersCBSelectionChanged" Loaded="MainEditor_Loaded"  />
+
+                    </Grid>
+
+                </Border>
+
+            </DockPanel>
+
+            <Grid x:Name="CoverMessageLabel" HorizontalAlignment="Stretch"  Background="Coral" Opacity="0.6"  Visibility="Hidden" VerticalAlignment="Stretch">
+
+                <TextBlock Text="{Binding ElementName=CoverMessageTB, Path=Text}" FontFamily="{Binding ElementName=CoverMessageTB, Path=FontFamily}"  Foreground="Black"  HorizontalAlignment="Center" FontWeight="Bold" TextAlignment="Center" 
+                       VerticalAlignment="Center" FontSize="72">
+                    <TextBlock.Background>
+                        <SolidColorBrush Color="White"  Opacity="0.05"/>
+                    </TextBlock.Background>
+                    <TextBlock.Effect>
+                        <DropShadowEffect BlurRadius="13" Opacity="1"  ShadowDepth="5" Direction="225"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="CoverMessageTB" HorizontalAlignment="Center" TextAlignment="Center" FontFamily="Consolas" VerticalAlignment="Center" FontSize="72" 
+                       Foreground="GhostWhite"  FontWeight="Bold">
+                    <TextBlock.Effect>
+                        <DropShadowEffect BlurRadius="13" Opacity="1"  ShadowDepth="5" Direction="45"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+
+            </Grid>
+
+        </Grid>
+
+        <DockPanel x:Name="MenuDP" Height="35" HorizontalAlignment="Stretch" VerticalAlignment="Top" LastChildFill="False" IsEnabled="{Binding IsProjectNotPlaying}"  >
+            <DockPanel Width="25" Height="35" Margin="3, 0, 0, 0" x:Name="ShowMenuBut" MouseEnter="ShowMenuBut_MouseEnter" MouseLeave="ShowMenuBut_MouseLeave" HorizontalAlignment="Left" VerticalAlignment="Stretch"  
+                   IsEnabled="True" PreviewMouseDown="ShowMenuBut_PreviewMouseDown" PreviewMouseUp="ShowMenuBut_PreviewMouseUp"  >
+                <DockPanel.Background>
+                    <ImageBrush ImageSource="pack://application:,,,/QuikDawEditor;component/EDITING/images/MenuIcon.png"/>
+                </DockPanel.Background>
+            </DockPanel>
+
+            <Menu x:Name="MainMenu" Focusable="True" IsVisibleChanged="MainMenu_IsVisibleChanged" Height="26"  Visibility="Hidden"  MouseEnter="MainMenu_MouseEnter" MouseLeave="MainMenu_MouseLeave" 
+                  PreviewKeyDown="MainMenu_PreviewKeyDown" KeyDown="MainMenu_KeyDown"  FontSize="14" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="DarkGreen" 
+                  BorderThickness="1"  >
+                <Menu.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0" Opacity="1">
+                        <GradientStop Color="#FFEADEDE" Offset="0"/>
+                        <GradientStop Color="#FF9FD85F" Offset="0.695"/>
+                    </LinearGradientBrush>
+                </Menu.Background>
+
+                <MenuItem Header="File" x:Name="FileMenuItem" IsSubmenuOpen="True" >
+                    <MenuItem Header="Load project" PreviewMouseUp="MenuItem_PreviewMouseUp"  Click="LoadProjectMenuItem_Click"  >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/LoadIcon.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem Header="Save project        Ctrl-S" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="SaveProjectMenuItem_Click"  >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/SaveIcon.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="New project" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="NewProjectMenuItem_Click" >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/NewProjectIcon.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem Header="Rename project" Click="RenameProject_Click"/>
+
+                    <MenuItem Header="Clone project" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="CloneProjectMenuItem_Click" />
+
+
+                    <Separator Height="3"/>
+                    <MenuItem x:Name="MixdownsMI" IsEnabled="{Binding CanMixdown}" Header="Mixdown project" Click="MixdownsMenuItem_Click"/>
+                    <MenuItem Header="Open project directory" Click="OpenProjDirMenuItem_Click"/>
+                    <Separator Height="3"/>
+
+                    <MenuItem Header="Manage Vsts" PreviewMouseUp="MenuItem_PreviewMouseUp"  Click="ManageVstsMenuItem_Click" >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/PlugInsIcon.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="QuikDaw settings" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="QuikDawSettingsMenuItem_Click">
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/SettingsIcon.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <Separator Height="3"/>
+                    <MenuItem Header="Close QuikDaw" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="CloseQuikDawMenuItem_Click" >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/redx.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                </MenuItem>
+
+                <MenuItem Header="Edit" IsSubmenuOpen="True">
+                    <MenuItem Header="Add audio file(s)" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="AddAudioFilesMenuItem_Click"  >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/PlusSign.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Add midi file" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="AddMidiFileMenuItem_Click"  >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/PlusSign.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <Separator Height="3"/>
+                    <MenuItem Header="Undo        Ctrl-Z" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="UndoMenuItem_Click"  />
+                    <Separator Height="5"/>
+                    <MenuItem Header="Preferences" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="PreferencesMenuItem_Click"  >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/Preferences.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+
+                <MenuItem Header="Transport" IsSubmenuOpen="True" SubmenuOpened="TransportMenu_SubmenuOpened" >
+
+                    <MenuItem Header="Play" PreviewMouseUp="MenuItem_PreviewMouseUp"  Click="PlayMenuItem_Click"  >
+                        <MenuItem.Icon>
+                            <Image Source="{Binding PlayingImageSource}" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <Separator/>
+
+                    <MenuItem PreviewMouseUp="MenuItem_PreviewMouseUp"  Click="SetBookmarkMenuItem_Click"  >
+                        <MenuItem.Header>
+                            <DockPanel Width="220" Margin="0, 0, -40, 0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SetBookmarkHotKeyString}"/>
+                                <TextBlock Text="Set bookmark"/>
+                            </DockPanel>
+                        </MenuItem.Header>
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/PlusSign.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem  PreviewMouseUp="MenuItem_PreviewMouseUp"  Click="GoToBookmarkMenuItem_Click"  >
+                        <MenuItem.Header>
+                            <DockPanel Width="220" Margin="0, 0, -40, 0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding GoToBookmarkHotKeyString}"/>
+                                <TextBlock Text="Go to bookmark"/>
+                            </DockPanel>
+                        </MenuItem.Header>
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/ArrowRight.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                </MenuItem>
+
+                <MenuItem Header="View" IsSubmenuOpen="True" SubmenuOpened="ViewMenu_SubmenuOpened">
+                    <MenuItem x:Name="TogglePianoRollMI" IsCheckable="True" Click="TogglePianoRollViewMI_Click" >
+                        <MenuItem.Header>
+                            <DockPanel Width="200" Margin="0, 0, -40, 0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding TogglePianoRollHotKeyString}"/>
+                                <TextBlock Text="PianoRoll"/>
+                            </DockPanel>
+                        </MenuItem.Header>
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/Piano.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="ToggleMixerMI"  IsCheckable="True"  Click="ToggleMixerViewMI_Click" >
+                        <MenuItem.Header>
+                            <DockPanel Width="200" Margin="0, 0, -40, 0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding ToggleMixerHotKeyString}"/>
+                                <TextBlock Text="Mixer"/>
+                            </DockPanel>
+                        </MenuItem.Header>
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/MixerImageSmall.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <Separator/>
+
+                    <MenuItem x:Name="ToggleRangeSelectionMI"  IsCheckable="True"  Click="ToggleRangeSelectionMI_Click" >
+                        <MenuItem.Header>
+                            <DockPanel Width="200" Margin="0, 0, -40, 0">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding ToggleRangeSelectionHotKeyString}"/>
+                                <TextBlock Text="Range select"/>
+                            </DockPanel>
+                        </MenuItem.Header>
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/CutOutClip.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <MenuItem x:Name="ToggleLyricLineMI" IsCheckable="True"  Header="Lyric lane"  Click="ToggleLyricLaneMI_Click" >
+                        <MenuItem.Icon>
+                            <Image Source="/EDITING/images/FancyL.png" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+
+
+
+                <MenuItem Header="Info" IsSubmenuOpen="True">
+                    <MenuItem Header="About" PreviewMouseUp="MenuItem_PreviewMouseUp" Click="ShowAboutMenuItem_Click" />
+                    <Separator Height="2"/>
+                    <MenuItem Header="Show/Hide message box" Visibility="{Binding ElementName=edWin, Path=IsDebugging, Converter={StaticResource boolToReverseCollapsedConverter}}"
+                              PreviewMouseUp="MenuItem_PreviewMouseUp" Click="ShowMessageBoxMenuItem_Click"/>
+                </MenuItem>
+               
+            </Menu>
+        </DockPanel>
+
+        <Border x:Name="AudioNotAvailableBanner" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Visibility="{Binding AudioDeviceOK, Converter={StaticResource boolToReverseVisibilityConverter}, FallbackValue=Hidden}"
+             IsVisibleChanged="AudioNotAvailableBanner_IsVisibleChanged">
+            <Border.Background>
+                <SolidColorBrush Color="RosyBrown" Opacity="0.8"/>
+            </Border.Background>
+            <DockPanel Margin="50">
+
+                <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" Margin="20, 20, 20, 40" Text="Audio device is not available" FontSize="35"/>
+                <DockPanel HorizontalAlignment="Center" >
+                    <Button FontSize="20" DockPanel.Dock="Left" Background="Beige" Focusable="True" IsDefault="True" Content="Continue without audio" Padding="17, 12, 17, 12" Click="ContinueWithoutAudioBut_Click"/>
+                    <Button FontSize="20" DockPanel.Dock="Left" Margin="20, 0, 0, 0" Content="Exit QuikDaw" Padding="17, 12, 17, 12" Click="ExitQuikDawBut_Click"/>
+                </DockPanel>
+            </DockPanel>
+        </Border>
+
+        <Border HorizontalAlignment="Center" CornerRadius="12" BorderBrush="Black" BorderThickness="0.7" VerticalAlignment="Center"  Visibility="{Binding ElementName=edWin, Path=ProcessingMessageVisible, Converter={StaticResource boolToVisibilityConverter}, Mode=OneWay}">
+            <Border.Background>
+                <SolidColorBrush Color="#955311" Opacity="0.6"/>
+            </Border.Background>
+            <Border.BitmapEffect>
+                <DropShadowBitmapEffect Color="LightGray" Softness="5" ShadowDepth="6"/>
+                <!--<OuterGlowBitmapEffect GlowColor="Green" GlowSize="100"/>-->
+            </Border.BitmapEffect>
+            <DockPanel Margin="50">
+                <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" TextAlignment="Center" Margin="20, 20, 20, 40" Text="{Binding ElementName=edWin, Path=ProcessingMessage}" FontSize="35"/>
+            </DockPanel>
+        </Border>
+
+
+        <Border x:Name="DebuggingPanel"  Margin="0, 0, 10, 0" Visibility="{Binding ElementName=edWin, Path=IsDebugging, Converter={StaticResource boolToVisibilityConverter}, FallbackValue=Hidden}" Background="Transparent" 
+                BorderThickness="0" VerticalAlignment="Top" HorizontalAlignment="Right"  IsHitTestVisible="True"   Height="Auto"  Padding="7, 0, 0, 0" >
+
+            <Border x:Name="MessTBOverlayGrid" ContextMenuOpening="MessTBOverlayGrid_ContextMenuOpening" BorderBrush="Black" BorderThickness="1.5" CornerRadius="6"  
+                    Width="400" Margin="0"   Background="Beige"    >
+
+                <Border.ContextMenu>
+                    <ContextMenu >
+                        <MenuItem x:Name="ViewJsonMI" Header="View Json" Click="GetJsonForProject_Click"/>
+                        <!--<MenuItem Header="Add midiclip" Click="JustAddMidiClip_Click"/>-->
+                    </ContextMenu>
+                </Border.ContextMenu>
+
+                <DockPanel >
+
+                    <Grid DockPanel.Dock="Top" Height="80" Opacity="0.7">
+
+                        <TextBox  BorderThickness="0" Margin="2, 1, 2, 1" FontWeight="Bold"   x:Name="MessTB" Background="Transparent" Opacity="1" TextChanged="MessTB_TextChanged" 
+                                            TextWrapping="Wrap" Padding="3" VerticalScrollBarVisibility="Visible"  IsReadOnly="True"/>
+
+                        <!--<Button Content="Load test file" HorizontalAlignment="Right" FontSize="12" VerticalAlignment="Bottom" Padding="5, 1, 5, 1" Margin="10" Click="LoadMainTestFile_Click">
+                            <Button.Background>
+                                <SolidColorBrush Color="LightGray" Opacity="0.7"/>
+                            </Button.Background>
+                        </Button>-->
+                        <Button Content="Toggle show undos" HorizontalAlignment="Right" FontSize="12" VerticalAlignment="Top" Padding="5, 1, 5, 1" Margin="10" Click="ToggleUndos_Click">
+                            <Button.Background>
+                                <SolidColorBrush Color="LightGray" Opacity="0.7"/>
+                            </Button.Background>
+                        </Button>
+                    </Grid>
+
+                    <DockPanel x:Name="UndosPanel" Background="Wheat" Height="350" d:Visibility="Collapsed" Visibility="Collapsed">
+                        <ListView x:Name="UndosLV" Background="GhostWhite" HorizontalAlignment="Stretch"  ItemsSource="{Binding ElementName=edWin, Path=UndoActions}" >
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid HorizontalAlignment="Stretch" Background="Wheat" Width="{Binding ElementName=UndosLV,  Path=ActualWidth}" Margin="0, 0, -20, 0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="5*" />
+                                            <ColumnDefinition Width="4*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Path=UndoType}"  />
+                                        <TextBlock Grid.Column="1" Text="{Binding Path=UndoMainValue}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </DockPanel>
+                </DockPanel>
+            </Border>
+
+        </Border>
+
+    </Grid>
+</Window>

@@ -1,0 +1,173 @@
+﻿<UserControl x:Class="QuikDawEditor.AutomationLaneControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d"  d:DesignWidth="300"  d:DesignHeight="60" Background="{Binding AutoClipBackgroundBrush}" PreviewMouseMove="thisAutoLaneControl_PreviewMouseMove"
+             xmlns:local="clr-namespace:QuikDawEditor" PreviewMouseUp="thisAutoLaneControl_PreviewMouseUp" MouseEnter="thisAutoLaneControl_MouseEnter" MouseLeave="thisAutoLaneControl_MouseLeave"
+              x:Name="thisAutoLaneControl" Focusable="True"  Loaded="AutoClipControl_Loaded" AllowDrop="True" PreviewMouseDown="thisAutoLaneControl_PreviewMouseDown"  >
+
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="pack://application:,,,/QuikDawEditor;component/EDITING/ResourceDictionaries/ResourceDictionary.xaml"/>
+    </UserControl.Resources>
+
+    <UserControl.ContextMenu>
+        <ContextMenu Opened="ClipContextMenu_Opened"  >
+
+            <MenuItem Header="Clear all gain points" Click="ClearAllAutoPointsMenuItem_Click">
+                <MenuItem.Icon>
+                    <Image Source="/EDITING/images/gainPoints.png"/>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="Fade in from start" Click="FadeInFromStartMenuItem_Click">
+                <MenuItem.Icon>
+                    <Image Source="/EDITING/images/FadeIn.png"/>
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="Fade out to end" Click="FadeOutToEndMenuItem_Click">
+                <MenuItem.Icon>
+                    <Image Source="/EDITING/images/FadeOut.png"/>
+                </MenuItem.Icon>
+            </MenuItem>
+
+        </ContextMenu>
+    </UserControl.ContextMenu>
+
+    <Grid >
+
+        <Border BorderBrush="Black" BorderThickness="0, 0.25, 0, 0.25"  ClipToBounds="True" CornerRadius="0" >
+
+            <DockPanel ClipToBounds="True" >
+
+
+                <Border BorderBrush="Red" BorderThickness="0, 0, 0, 0"   ClipToBounds="True" >
+                    <Grid >
+
+                        <Line X1="0" X2="{Binding ElementName=thisAutoLaneControl, Path=ActualWidth}" Y1="31" Y2="31" StrokeThickness="0.7" Stroke="Black"/>
+
+                        <Border BorderBrush="Black"  BorderThickness="0, 0.5, 0, 0.5"  ClipToBounds="True" >
+
+
+                            <Canvas>
+                            
+                                <!--AutoPath:-->
+                                <Path IsHitTestVisible="True" HorizontalAlignment="Stretch"    Stroke="Black"  StrokeThickness="0.6" RenderOptions.BitmapScalingMode="NearestNeighbor" AllowDrop="True" 
+                                      PreviewDragOver="AutoPath_PreviewDragOver"  PreviewMouseDown="AutoPath_PreviewMouseDown" PreviewMouseMove="AutoPath_PreviewMouseMove"  Cursor="Cross" ClipToBounds="True" >
+                                   
+                                    <Path.LayoutTransform>
+                                        <ScaleTransform ScaleX="{Binding ReverseTransformFactorX, FallbackValue=1}" ScaleY="1"/>
+                                    </Path.LayoutTransform>
+                                    
+                                    <Path.Fill>
+                                        <SolidColorBrush Color="LightGray" Opacity="0.35"/>
+                                    </Path.Fill>
+                                    <Path.Data  >
+                                        <MultiBinding Converter="{StaticResource ResourceKey=autoPointToPathConverter}">
+                                            <Binding Path="autoPoints" UpdateSourceTrigger="PropertyChanged"/>
+                                            <Binding ElementName="thisAutoLaneControl" Path="ActualWidth"  UpdateSourceTrigger="PropertyChanged"/>
+                                        </MultiBinding>
+                                    </Path.Data>
+                                                                
+                                </Path>
+
+                                 <!--AutoPairsItemsControl-->
+                                <ItemsControl Visibility="{Binding AutoPointsVisible, Converter={StaticResource boolToVisibilityConverter}}" Padding="0" ItemsSource="{Binding Path=autoPoints}" Cursor="Cross"  >
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Grid/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+
+                                            <Thumb MouseEnter="AutoPointThumb_MouseEnter"   HorizontalAlignment="Left" VerticalAlignment="Top"
+                                            MouseLeave="AutoPointThumb_MouseLeave"   DragStarted="AutoPointThumb_DragStarted" DragCompleted="AutoPointThumb_DragCompleted" DragDelta="AutoPointThumb_DragDelta">
+                                   
+                                                <Thumb.ContextMenu>
+                                                    <ContextMenu Opened="ThumbContextMenu_Opened" >
+                                                        <MenuItem Header="Delete" Click="AutoPointDeleteMenuItem_Click"/>
+                                                    </ContextMenu>
+                                                </Thumb.ContextMenu>
+                                                <Thumb.Margin>
+                                                    <MultiBinding Converter="{StaticResource ResourceKey=autoPointToMarginConverter}">
+                                                        <Binding Path="AutoPointLeft"/>
+                                                        <Binding Path="AutoPointTop"/>
+                                                    </MultiBinding>
+                                                </Thumb.Margin>
+                                                <Thumb.Template>
+                                                    <ControlTemplate>
+                                                        <Grid >
+                                                            <Grid.LayoutTransform>
+                                                                <ScaleTransform ScaleX="{Binding Path=AutoPointReverseTransformX, FallbackValue=1}" ScaleY="1"/>
+                                                            </Grid.LayoutTransform>
+                                                            <Ellipse   Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top"  Fill="{Binding Path=AutoPointFillBrush}"
+                                                               StrokeThickness="0.5" Stroke="Black" ToolTip="{Binding Path=AutoValueString}" >
+                                                            </Ellipse>
+                                                            <TextBlock Margin="10, 0, 0, 0" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="10000"
+                                                                       Text="{Binding Path=AutoValueString}" Visibility="{Binding AutoPointValVisibility}">
+                                                                <TextBlock.Background >
+                                                                    <SolidColorBrush Color="GhostWhite" Opacity="1"/>
+                                                                </TextBlock.Background>
+                                                            </TextBlock>
+                                                        </Grid>
+                                                    </ControlTemplate>
+                                                </Thumb.Template>
+                                            </Thumb>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+
+                                    <ItemsControl.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ContentPresenter}">
+                                            <Style.Setters>
+                                                <Setter Property="Panel.ZIndex" Value="{Binding APZIndex}"/>
+                                            </Style.Setters>
+                                        </Style>
+                                    </ItemsControl.ItemContainerStyle>
+
+                                </ItemsControl>
+
+
+                            </Canvas>
+                            
+                        </Border>
+
+                        <Rectangle x:Name="SelectionRect" Fill="White"  Opacity="0.4" HorizontalAlignment="Left" Height="{Binding ElementName=thisAutoLaneControl, Path=ActualHeight}" 
+                               VerticalAlignment="Top" IsHitTestVisible="True" PreviewMouseDown="SelectionRect_PreviewMouseDown" Focusable="True" Visibility="Hidden" 
+                               PreviewKeyDown="SelectionRect_PreviewKeyDown" PreviewMouseUp="SelectionRect_PreviewMouseUp"  >
+                            <Rectangle.ContextMenu>
+                                <ContextMenu Opened="SelRectContextMenu_Opened">
+                                    <MenuItem Header="Mute selection" Click="MuteSelectionMenuItem_Click">
+                                        <MenuItem.Icon>
+                                            <Image Source="/EDITING/images/MuteButOff.png"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="Clear selection gain points" Click="ClearSelectionGainPointsMenuItem_Click">
+                                        <MenuItem.Icon>
+                                            <Image Source="/EDITING/images/gainPoints.png"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="Reset selection gain points" Click="ResetSelectionGainPointsMenuItem_Click">
+                                        <MenuItem.Icon>
+                                            <Image Source="/EDITING/images/gainPoints.png"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </Rectangle.ContextMenu>
+                        </Rectangle>
+
+
+                    </Grid>
+
+                </Border>
+            </DockPanel>
+
+        </Border>
+
+        <Rectangle HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Fill="Gray" Opacity="0.7" Visibility="{Binding IsActive, Converter={StaticResource boolToReverseVisibilityConverter}}"/>
+
+    </Grid>
+
+
+</UserControl>

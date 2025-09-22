@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "QuikDawEditor": {
+      "commandName": "Project",
+      "nativeDebugging": false
+    }
+  }
+}
