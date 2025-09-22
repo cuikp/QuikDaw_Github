@@ -10,4 +10,3 @@ QuikDaw was very much a work-in-progress, and then I stopped working on it in fa
 An installable version for Windows can be found at:  
 https://www.lavenderlandweb.com/apps/QuikDawHome
 (although it's the Debug mode version since I never got around to creating a proper Release version.)
-
