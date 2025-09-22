@@ -8,5 +8,5 @@ It was originally started as a personal project for just learning how to mix aud
 QuikDaw was very much a work-in-progress, and then I stopped working on it in favor of developing a cross-platform/VST3 support version of it.  So this Windows-only version remains as it was in 2023.
 
 An installable version for Windows can be found at:  
-https://www.lavenderlandweb.com/apps/QuikDawHome
+https://www.lavenderlandweb.com/apps/QuikDawHome  
 (although it's the Debug mode version since I never got around to creating a proper Release version.)
